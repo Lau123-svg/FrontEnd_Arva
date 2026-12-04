@@ -111,20 +111,7 @@ function logout() {
 const C_MENU = ['Resumen', 'Ingresos', 'Gastos', 'Nómina', 'Costos por lote', 'Facturas', 'Reportes'];
 
 function openContador(s) {
-  $('dUser').textContent = s.name;
-  $('side').innerHTML = '<div class="logo">ARVA</div>'
-    + C_MENU.map((m, i) => `<button class="${i ? '' : 'on'}" data-i="${i}">${m}</button>`).join('')
-    + '<button class="out" id="out">Cerrar sesión</button>';
-  $('side').onclick = ev => {
-    const b = ev.target.closest('button');
-    if (!b) return;
-    if (b.id === 'out') return logout();
-    document.querySelectorAll('#side button').forEach(x => x.classList.remove('on'));
-    b.classList.add('on');
-    paintContador(s, +b.dataset.i);
-  };
-  paintContador(s, 0);
-  go('dash');
+  window.location.href = '../Aporte_sarita/index.html';
 }
 
 function paintContador(s, i) {

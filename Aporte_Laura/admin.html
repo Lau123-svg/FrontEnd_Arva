@@ -30,6 +30,7 @@
   </div></div>
 </div>
 
+<<<<<<< Updated upstream
 <!-- ============ DASHBOARD ADMINISTRADOR ============ -->
 <div id="dash" class="view">
   <aside id="side"></aside>
@@ -40,23 +41,11 @@
   </main>
 </div>
 
+=======
+>>>>>>> Stashed changes
 <script>
 /* ---- Credenciales de demostración (reemplazar por tu backend) ---- */
-const ADMIN = {email:'admin@arva.ag', pass:'arva123', name:'Admin ARVA'};
-const S = (t,c)=>`<span class="st ${c}">${t}</span>`;
-const D = {
-  menu:['Resumen','Usuarios','Roles y permisos','Fincas','Planes','Soporte','Configuración'],
-  stats:[['Usuarios activos','248','+18 este mes'],['Fincas registradas','73','12 departamentos'],['Planes de pago','41','Premium y Premium Anual'],['Tickets abiertos','5','2 prioritarios']],
-  chart:['Nuevos usuarios por mes',[['Jun',14],['Jul',22],['Ago',19],['Sep',31],['Oct',27],['Nov',18]]],
-  table:['Usuarios recientes',['Nombre','Rol','Finca','Estado'],[
-    ['José Luis Herrera','Agricultor','Casanare',S('Activo','ok')],['María F. Ríos','Contador','Tolima',S('Activo','ok')],
-    ['Ana P. Gómez','Agricultor','Meta',S('Pendiente','wa')],['Pedro Rojas','Contador','Huila',S('Suspendido','no')]]]
-};
-
-function go(v){
-  document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
-  document.getElementById(v).classList.add('on'); window.scrollTo(0,0);
-}
+const ADMIN = {email:'admin@arva.ag', pass:'arva123'};
 function err(t){document.getElementById('err').textContent=t}
 
 document.getElementById('adminForm').onsubmit=e=>{
@@ -65,34 +54,9 @@ document.getElementById('adminForm').onsubmit=e=>{
   if(!em||!pw){return err('Completa el correo y la contraseña.')}
   if(em!==ADMIN.email||pw!==ADMIN.pass){return err('Credenciales de administrador incorrectas.')}
   sessionStorage.setItem('arva_admin','1');
-  err(''); openDash();
+  err('');
+  window.location.href='../Parte_Alejandra/1index.html';
 };
-
-function openDash(){
-  document.getElementById('side').innerHTML=
-    `<div class="logo">ARVA</div>`+D.menu.map((m,i)=>`<button class="${i?'':'on'}" data-i="${i}">${m}</button>`).join('')+`<button class="out" id="out">Cerrar sesión</button>`;
-  document.getElementById('side').onclick=ev=>{
-    const b=ev.target.closest('button'); if(!b)return;
-    if(b.id==='out'){sessionStorage.removeItem('arva_admin');document.getElementById('adminForm').reset();return go('login')}
-    document.querySelectorAll('#side button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-    paint(+b.dataset.i);
-  };
-  paint(0); go('dash');
-}
-function paint(i){
-  document.getElementById('dTitle').textContent=D.menu[i];
-  document.getElementById('dSub').textContent=i?'':'Bienvenido, Admin';
-  const body=document.getElementById('dBody');
-  if(i){body.innerHTML=`<div class="panel empty"><h3>${D.menu[i]}</h3><p>Este módulo está en construcción.</p></div>`;return}
-  const max=Math.max(...D.chart[1].map(c=>c[1]));
-  body.innerHTML=
-   `<div class="stats">${D.stats.map(x=>`<div class="stat"><small>${x[0]}</small><b>${x[1]}</b><em>${x[2]}</em></div>`).join('')}</div>
-    <div class="panels">
-      <div class="panel"><h3>${D.chart[0]}</h3><div class="bars">${D.chart[1].map(c=>`<div class="bar">${c[1]}<i style="height:${c[1]/max*100*.8}%"></i>${c[0]}</div>`).join('')}</div></div>
-      <div class="panel"><h3>${D.table[0]}</h3><table><tr>${D.table[1].map(h=>`<th>${h}</th>`).join('')}</tr>${D.table[2].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>
-    </div>`;
-}
-if(sessionStorage.getItem('arva_admin'))openDash();
 </script>
 </body>
 </html>
