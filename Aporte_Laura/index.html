@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARVA | Inteligencia Artificial para tu Cultivo de Arroz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- ============ LANDING ============ -->
+<div id="landing" class="view on">
+
+  <nav class="over" id="nav"><div class="wrap">
+    <a href="#inicio" class="logo"><span>ARVA</span></a>
+    <ul id="links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#caracteristicas">Características</a></li>
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="btn btn-green" onclick="go('login')">Iniciar Sesión</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
+    </div>
+  </div></nav>
+
+  <header class="hero" id="inicio"><div>
+    <img src="img/logo.png" alt="Logo ARVA" class="hero-logo">
+    <h2>Inteligencia Artificial para tu Cultivo de Arroz</h2>
+    <p>Optimiza cada etapa de tu producción agrícola con predicciones inteligentes, gestión de recursos y análisis climático en tiempo real.</p>
+    <div class="row">
+      <a href="#contacto" class="btn btn-white">Comenzar Ahora</a>
+      <a href="#nosotros" class="btn btn-ghost">Conocer Más</a>
+    </div>
+  </div></header>
+
+  <section class="mision" id="nosotros"><div class="wrap">
+    <div class="eyebrow">NUESTRA MISIÓN</div>
+    <h2>Transformamos la agricultura colombiana con tecnología de punta</h2>
+    <p>ARVA nace de la convicción de que cada agricultor merece acceso a herramientas tecnológicas avanzadas. Nuestra plataforma combina inteligencia artificial, datos climáticos y gestión operativa para maximizar el rendimiento de tus cultivos de arroz.</p>
+    <div class="chips">
+      <div class="chip"><i>✦</i>Predicciones con IA</div>
+      <div class="chip"><i>☁</i>Clima Inteligente</div>
+      <div class="chip"><i>🌱</i>Gestión de Cultivos</div>
+      <div class="chip"><i>▣</i>Control de Insumos</div>
+    </div>
+  </div></section>
+
+  <section class="feat" id="caracteristicas"><div class="wrap center">
+    <div class="eyebrow">FUNCIONALIDADES</div>
+    <h2>Características Principales</h2>
+    <p class="sub">Todo lo que necesitas para gestionar tu finca</p>
+    <div class="grid3" style="text-align:left">
+      <div class="card"><div class="ic" style="background:#16a34a">▣</div><h3>Gestión de Insumos</h3><p>Controla fertilizantes, semillas, pesticidas y más. Sabe exactamente qué tienes, cuánto cuesta y cuándo reponer.</p></div>
+      <div class="card"><div class="ic" style="background:#15803d">🌱</div><h3>Gestión de Cultivos</h3><p>Registra cada lote, variedad de arroz, fechas de siembra y cosecha estimada. Seguimiento completo del ciclo productivo.</p></div>
+      <div class="card"><div class="ic" style="background:#166534">☁</div><h3>Clima con IA</h3><p>Análisis climático inteligente enfocado en cultivos de arroz. Recibe alertas y recomendaciones personalizadas.</p></div>
+      <div class="card"><div class="ic" style="background:#44403c">▮</div><h3>Predicciones</h3><p>Nuestros modelos de IA predicen rendimiento, riesgos de enfermedades y momento óptimo de cosecha.</p></div>
+      <div class="card"><div class="ic" style="background:#57534e">📅</div><h3>Calendario de Recordatorios</h3><p>Nunca olvides una tarea importante. Riegos, fertilizaciones, controles de plagas y más en un solo lugar.</p></div>
+      <div class="card"><div class="ic" style="background:#1c1917">👥</div><h3>Gestión de Trabajadores</h3><p>Administra tu equipo de campo: roles, horarios, salarios y asignaciones de tareas por lote.</p></div>
+    </div>
+  </div></section>
+
+  <section class="testi"><div class="wrap">
+    <div class="eyebrow">TESTIMONIOS</div>
+    <h2>Lo que dicen nuestros agricultores</h2>
+    <div class="grid4">
+      <div class="t"><div class="who"><div class="av" style="background:#22c55e">C</div><div><b>Carlos Mendoza</b><small>Agricultor, Meta</small></div></div>“Desde que uso ARVA, he reducido el desperdicio de insumos en un 30%. Las predicciones de clima me han salvado la cosecha dos veces.”</div>
+      <div class="t"><div class="who"><div class="av" style="background:#16a34a">M</div><div><b>María Fernanda Ríos</b><small>Cooperativa Arrocera, Tolima</small></div></div>“La gestión de trabajadores y el calendario de recordatorios han transformado cómo coordinamos las labores en nuestra finca.”</div>
+      <div class="t"><div class="who"><div class="av" style="background:#15803d">J</div><div><b>José Luis Herrera</b><small>Productor, Casanare</small></div></div>“El módulo de predicciones con IA es impresionante. Pude anticiparme a una plaga y salvar 50 hectáreas de arroz.”</div>
+      <div class="t"><div class="who"><div class="av" style="background:#78716c">A</div><div><b>Ana Patricia Gómez</b><small>Ingeniera Agrónoma</small></div></div>“Recomiendo ARVA a todos mis clientes. La interfaz es intuitiva y los datos climáticos son muy precisos para el arroz.”</div>
+    </div>
+  </div></section>
+
+  <section class="plans" id="planes"><div class="wrap center">
+    <div class="eyebrow">PRECIOS</div>
+    <h2>Planes ARVA</h2>
+    <p class="sub">Elige el plan que se adapte a tus necesidades</p>
+    <div class="pgrid">
+      <div class="plan">
+        <h3>Gratuito</h3>
+        <div class="price">0 COP <small>Siempre gratis</small></div>
+        <p class="pd">Perfecto para comenzar</p>
+        <ul><li>Gestión de Insumos</li><li>Gestión de Cultivos</li><li>Hasta 3 lotes</li><li>Soporte por email</li></ul>
+        <a href="#contacto" class="pbtn pbtn-g">Empezar Gratis</a>
+      </div>
+      <div class="plan dark">
+        <h3>Premium</h3>
+        <div class="price">40.000 COP <small>/mes</small></div>
+        <p class="pd">Todo el poder de ARVA</p>
+        <ul><li>Todo lo del plan Gratuito</li><li>Gestión de Trabajadores</li><li>Clima con IA para Arroz</li><li>Predicciones con IA</li><li>Calendario de Recordatorios</li><li>Lotes ilimitados</li><li>Soporte prioritario</li></ul>
+        <a href="#contacto" class="pbtn pbtn-w">Obtener Premium</a>
+      </div>
+      <div class="plan">
+        <h3>Premium Anual</h3>
+        <div class="price">476.000 COP <small>/año</small></div>
+        <p class="pd">Ahorra 1 mes</p>
+        <ul><li>Todo lo del plan Premium</li><li>Reportes avanzados exportables</li><li>API de integración</li><li>Asesoría personalizada</li><li>Respaldos automáticos</li></ul>
+        <a href="#contacto" class="pbtn pbtn-g">Ahorrar Ahora</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="cta"><div class="wrap">
+    <div class="img"></div>
+    <h2><em>El futuro</em> de la agricultura<br>comienza hoy con <span>ARVA</span></h2>
+    <button class="btn btn-dark" onclick="go('login')">Únete Ahora</button>
+  </div></section>
+
+  <section class="contact" id="contacto"><div class="wrap">
+    <div>
+      <div class="eyebrow">CONTACTO</div>
+      <h2>¿Hablamos?</h2>
+      <p>Estamos aquí para ayudarte. Envíanos un mensaje y te responderemos en menos de 24 horas. Tu producción agrícola merece lo mejor.</p>
+      <div class="info"><i>✉</i><div><b>Correo</b><span>hola@arva.ag</span></div></div>
+      <div class="info"><i>✆</i><div><b>Teléfono</b><span>+57 300 123 4567</span></div></div>
+      <div class="info"><i>⌖</i><div><b>Ubicación</b><span>Colombia</span></div></div>
+    </div>
+    <form class="box" id="contactForm">
+      <label for="cn">Nombre completo</label>
+      <input id="cn" placeholder="Tu nombre" required>
+      <label for="ce">Correo electrónico</label>
+      <input id="ce" type="email" placeholder="tu@email.com" required>
+      <label for="cm">Mensaje</label>
+      <textarea id="cm" maxlength="500" placeholder="¿En qué podemos ayudarte?" required></textarea>
+      <div class="count" id="cc">0/500</div>
+      <button class="btn btn-green btn-full" type="submit">Enviar mensaje</button>
+    </form>
+  </div></section>
+
+  <footer><div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo"><img src="img/logo.png" alt="ARVA" class="logo-img"><span>ARVA</span></div>
+        <p>Sistema de gestión agrícola con inteligencia artificial. Optimizamos la producción de arroz en Colombia.</p>
+      </div>
+      <div><h4>Navegación</h4><ul><li>Inicio</li><li>Nosotros</li><li>Planes</li><li>Contacto</li></ul></div>
+      <div><h4>Funcionalidades</h4><ul><li>Gestión de Insumos</li><li>Gestión de Cultivos</li><li>Clima con IA</li><li>Predicciones</li></ul></div>
+      <div><h4>Contacto</h4><ul><li>✉ hola@arva.ag</li><li>✆ +57 300 123 4567</li><li>⌖ Colombia</li></ul></div>
+    </div>
+    <div class="bot"><span>© 2026 ARVA. Todos los derechos reservados.</span><span>f &nbsp; ◎ &nbsp; X &nbsp; in</span></div>
+  </div></footer>
+
+  <button class="talk" onclick="alert('Chat de soporte: próximamente')"><b>◖◗</b>&nbsp; Talk with Us</button>
+</div>
+
+<!-- ============ INICIAR SESIÓN ============ -->
+<div id="login" class="view">
+  <div class="l-side">
+    <div class="logo">ARVA</div>
+    <div><h2>Tu finca, bajo control en un solo lugar</h2><p>Accede según tu rol: agricultor o contador.</p></div>
+    <small>© 2026 ARVA</small>
+  </div>
+  <div class="l-main"><div class="l-box">
+    <h1>Iniciar sesión</h1>
+    <p>Selecciona tu rol e ingresa tus datos.</p>
+    <div class="ok-msg" id="okMsg"></div>
+    <label for="roleSel">Tipo de usuario</label>
+    <select id="roleSel">
+      <option value="agricultor">Agricultor</option>
+      <option value="contador">Contador</option>
+    </select>
+    <div class="demo" id="demo"></div>
+    <form id="loginForm" novalidate>
+      <label for="em">Correo electrónico</label>
+      <input id="em" type="email" placeholder="tu@email.com" autocomplete="username">
+      <label for="pw">Contraseña</label>
+      <input id="pw" type="password" placeholder="••••••••" autocomplete="current-password">
+      <a href="#" class="forgot" onclick="go('recover');return false">¿Olvidaste tu contraseña?</a>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn btn-green btn-full" type="submit">Entrar</button>
+    </form>
+    <div class="reg">¿No tienes cuenta? <a href="#" onclick="go('register');return false">Regístrate aquí</a></div>
+    <button class="back" onclick="go('landing')">← Volver al inicio</button>
+  </div></div>
+</div>
+
+<!-- ============ REGISTRO ============ -->
+<div id="register" class="view">
+  <div class="l-side">
+    <div class="logo">ARVA</div>
+    <div><h2>Crea tu cuenta en ARVA</h2><p>Empieza gratis y gestiona tu finca con inteligencia artificial.</p></div>
+    <small>© 2026 ARVA</small>
+  </div>
+  <div class="l-main"><div class="l-box">
+    <h1>Crear cuenta</h1>
+    <p>Completa tus datos para registrarte.</p>
+    <form id="regForm" novalidate>
+      <label for="rn">Nombre completo</label>
+      <input id="rn" name="rn" placeholder="Tu nombre">
+      <label for="re">Correo electrónico</label>
+      <input id="re" name="re" type="email" placeholder="tu@email.com">
+      <label for="rr">Tipo de usuario</label>
+      <select id="rr" name="rr"><option value="agricultor">Agricultor</option></select>
+      <label for="rp">Contraseña</label>
+      <input id="rp" name="rp" type="password" placeholder="Mínimo 6 caracteres">
+      <label for="rp2">Confirmar contraseña</label>
+      <input id="rp2" name="rp2" type="password" placeholder="Repite la contraseña">
+      <div class="err" id="regErr" role="alert"></div>
+      <button class="btn btn-green btn-full" type="submit">Crear cuenta</button>
+    </form>
+    <div class="reg">¿Ya tienes cuenta? <a href="#" onclick="go('login');return false">Inicia sesión</a></div>
+  </div></div>
+</div>
+
+<!-- ============ RECUPERAR CONTRASEÑA ============ -->
+<div id="recover" class="view">
+  <div class="l-side">
+    <div class="logo">ARVA</div>
+    <div><h2>Recupera el acceso a tu cuenta</h2><p>Te enviaremos las instrucciones a tu correo.</p></div>
+    <small>© 2026 ARVA</small>
+  </div>
+  <div class="l-main"><div class="l-box">
+    <h1>Recuperar contraseña</h1>
+    <p>Ingresa el correo con el que te registraste.</p>
+    <div class="ok-msg" id="recMsg">Si el correo está registrado, recibirás las instrucciones para restablecer tu contraseña.</div>
+    <form id="recForm" novalidate>
+      <label for="rc">Correo electrónico</label>
+      <input id="rc" name="rc" type="email" placeholder="tu@email.com">
+      <button class="btn btn-green btn-full" type="submit">Enviar instrucciones</button>
+    </form>
+    <button class="back" onclick="go('login')">← Volver a iniciar sesión</button>
+  </div></div>
+</div>
+
+<!-- ============ DASHBOARD AGRICULTOR ============ -->
+<div id="farmer" class="view">
+  <aside class="f-side">
+    <div class="f-brand"><img src="img/logo.png" alt="ARVA">ARVA</div>
+    <div id="fMenu"></div>
+    <div class="f-foot">
+      <div class="f-user"><span class="f-av">👤</span><div><b id="fName"></b><small>Premium Mensual</small></div></div>
+      <button class="f-out" id="fOut">⇥ &nbsp;Cerrar sesión</button>
+    </div>
+  </aside>
+  <div class="f-main">
+    <header class="f-top">
+      <h1 id="fTitle">Dashboard</h1>
+      <div class="f-right">
+        <span class="f-plan">♕ &nbsp;Premium Mensual</span>
+        <div class="f-user"><span class="f-av">👤</span><div><b id="fName2"></b><small id="fMail"></small></div></div>
+      </div>
+    </header>
+    <div id="fBody"></div>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD CONTADOR ============ -->
+<div id="dash" class="view">
+  <aside id="side"></aside>
+  <main>
+    <div class="d-top">
+      <div><h1 id="dTitle">Resumen</h1><small id="dSub"></small></div>
+      <div class="user"><span class="pill">Contador</span><b id="dUser"></b></div>
+    </div>
+    <div id="dBody"></div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
