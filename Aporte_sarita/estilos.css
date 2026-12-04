@@ -1,0 +1,1887 @@
+/* ==========================================================
+   PROYECTO: ARVA - SISTEMA DE GESTIÓN AGRÍCOLA
+   MÓDULO: DASHBOARD CONTABLE
+
+  
+
+========================================================== */
+
+
+/* ==========================================================
+   1. VARIABLES GENERALES DE DISEÑO
+========================================================== */
+
+/*
+   :root es un selector que representa el elemento principal
+   del documento. Se utiliza para declarar variables CSS
+   que puedo reutilizar en diferentes partes del proyecto.
+
+   Las variables comienzan con dos guiones (--).
+   Para utilizarlas posteriormente se escribe var().
+*/
+
+:root {
+
+    /* Verde oscuro que representa la identidad de ARVA. */
+    --verde-oscuro: #06452F;
+
+    /* Verde principal utilizado en botones e iconos. */
+    --verde-principal: #087C50;
+
+    /* Verde intermedio para complementar el diseño. */
+    --verde-medio: #159965;
+
+    /* Verde claro utilizado en fondos y selecciones. */
+    --verde-claro: #DDF5E7;
+
+    /* Verde muy suave para destacar algunas tarjetas. */
+    --verde-suave: #F0FAF3;
+
+    /* Amarillo utilizado en detalles e indicadores. */
+    --amarillo: #F2C94C;
+
+    /* Rosado que representa los gastos financieros. */
+    --rosa: #F7DDE5;
+
+    /* Azul utilizado en elementos informativos. */
+    --azul: #E3F0FC;
+
+    /* Color de fondo general de toda la aplicación. */
+    --fondo: #F5F8F6;
+
+    /* Color blanco para las tarjetas y paneles. */
+    --blanco: #FFFFFF;
+
+    /* Color principal de los textos. */
+    --texto: #19382D;
+
+    /* Color para descripciones y textos secundarios. */
+    --texto-secundario: #78877F;
+
+    /* Color utilizado para separar los elementos. */
+    --borde: #E7EEE9;
+
+    /* Sombra reutilizable para dar profundidad. */
+    --sombra: 0 4px 15px rgba(16, 65, 44, 0.07);
+}
+
+
+/* ==========================================================
+   2. CONFIGURACIÓN GENERAL DE LA PÁGINA
+========================================================== */
+
+/*
+   El asterisco (*) es un selector universal.
+   Permite aplicar estas propiedades a todos los elementos
+   de la página, evitando espacios predeterminados.
+*/
+
+* {
+    margin: 0;           /* Elimina los márgenes predeterminados. */
+    padding: 0;          /* Elimina los espacios internos. */
+    box-sizing: border-box; /* Incluye padding y bordes en el tamaño. */
+}
+
+/*
+   html representa el documento completo.
+   scroll-behavior permite que los desplazamientos internos
+   de la página se realicen de manera suave.
+*/
+
+html {
+    scroll-behavior: smooth;
+}
+
+/*
+   body representa el cuerpo de la página, es decir,
+   el espacio donde se muestra todo el contenido.
+*/
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    /* Define la fuente utilizada en toda la aplicación. */
+
+    background-color: var(--fondo);
+    /* Aplica el color de fondo definido anteriormente. */
+
+    color: var(--texto);
+    /* Establece el color principal de los textos. */
+
+    overflow-x: hidden;
+    /* Evita que aparezca desplazamiento horizontal. */
+}
+
+
+/* ==========================================================
+   3. CONTENEDOR GENERAL DE LA APLICACIÓN
+========================================================== */
+
+/*
+   .app-container es una clase que agrupa el menú lateral
+   y el contenido principal del dashboard.
+
+   display: flex organiza sus elementos uno al lado del otro.
+*/
+
+.app-container {
+    display: flex;
+    min-height: 100vh; /* Ocupa como mínimo toda la altura visible. */
+    width: 100%;       /* Utiliza todo el ancho disponible. */
+}
+
+
+/* ==========================================================
+   4. MENÚ LATERAL
+========================================================== */
+
+/*
+   .sidebar corresponde al menú de navegación ubicado
+   en el lado izquierdo de la aplicación.
+*/
+
+.sidebar {
+    width: 250px;       /* Establece el ancho del menú. */
+    min-width: 250px;   /* Evita que el menú se haga más pequeño. */
+
+    min-height: 100vh;  /* Permite ocupar toda la pantalla. */
+
+    /*
+       linear-gradient crea un degradado de colores.
+       En este caso se utilizan diferentes tonos de verde
+       para conseguir una apariencia institucional.
+    */
+    background: linear-gradient(
+        180deg,
+        #06452F 0%,
+        #043D2B 60%,
+        #032F23 100%
+    );
+
+    display: flex;          /* Activa la distribución flexible. */
+    flex-direction: column; /* Organiza los elementos verticalmente. */
+
+    padding: 25px 15px 20px;
+    /* Agrega espacio interno al menú. */
+
+    position: sticky;
+    /* Permite mantener el menú visible al desplazarse. */
+
+    top: 0;       /* Lo mantiene en la parte superior. */
+    height: 100vh; /* Establece su altura en toda la pantalla. */
+
+    overflow-y: auto;
+    /* Permite desplazarse verticalmente si falta espacio. */
+
+    z-index: 10;
+    /* Mantiene el menú por encima de otros elementos. */
+}
+
+
+/* ==========================================================
+   5. ÁREA DEL LOGO
+========================================================== */
+
+/*
+   .logo-container organiza la imagen del logo y el nombre
+   de ARVA en una misma fila.
+*/
+
+.logo-container {
+    display: flex;              /* Organiza los elementos en fila. */
+    align-items: center;        /* Centra verticalmente el contenido. */
+    justify-content: flex-start; /* Alinea todo hacia la izquierda. */
+
+    gap: 12px; /* Separa el logo del texto. */
+
+    width: 100%; /* Ocupa todo el ancho disponible. */
+
+    padding: 22px 18px;
+    /* Agrega espacio alrededor del logo. */
+
+    margin-bottom: 25px;
+    /* Separa el logo de las opciones del menú. */
+
+    box-sizing: border-box;
+}
+
+/*
+   .logo-arva corresponde a la imagen de identidad
+   de la aplicación.
+*/
+
+.logo-arva {
+    width: 58px;       /* Define el ancho de la imagen. */
+    height: 58px;      /* Define su altura. */
+
+    min-width: 58px;   /* Evita que pierda su tamaño. */
+
+    border-radius: 50%;
+    /* Convierte la imagen en una figura circular. */
+
+    object-fit: cover;
+    /* Ajusta la imagen sin deformar su proporción. */
+
+    background-color: white;
+    /* Establece un fondo blanco. */
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    /* Agrega un borde blanco semitransparente. */
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    /* Agrega una sombra alrededor de la imagen. */
+}
+
+/* Contenedor que agrupa el nombre y la descripción. */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    /* Coloca los textos uno debajo del otro. */
+
+    justify-content: center;
+    gap: 3px; /* Separa el nombre de la descripción. */
+}
+
+/* Estilos aplicados al nombre ARVA. */
+.logo-text h2 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    /* Utiliza una letra gruesa para destacar el nombre. */
+
+    letter-spacing: 1px;
+    /* Separa ligeramente las letras. */
+
+    margin: 0;
+}
+
+/* Descripción que aparece debajo del nombre. */
+.logo-text span {
+    color: #d4eadb;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+
+/* ==========================================================
+   6. MENÚ DE NAVEGACIÓN
+========================================================== */
+
+/*
+   .menu contiene los diferentes botones que permiten
+   acceder a las secciones del sistema.
+*/
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    /* Organiza las opciones verticalmente. */
+
+    gap: 9px;
+    /* Establece la separación entre los botones. */
+
+    flex: 1;
+    /* Permite que el menú ocupe el espacio disponible. */
+}
+
+
+/* ==========================================================
+   7. BOTONES DEL MENÚ
+========================================================== */
+
+/*
+   .menu-item representa cada opción de navegación,
+   por ejemplo: Dashboard, Finanzas, Reportes y Configuración.
+*/
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    /* Centra el icono y el texto verticalmente. */
+
+    gap: 15px;
+    /* Separa el icono del nombre de la opción. */
+
+    width: 100%;
+    min-height: 48px;
+    /* Establece el tamaño mínimo de cada botón. */
+
+    padding: 12px 15px;
+    /* Agrega espacio interno. */
+
+    border: none;
+    /* Elimina el borde predeterminado del botón. */
+
+    background: transparent;
+    /* Mantiene transparente el fondo inicial. */
+
+    color: #E8F4ED;
+    /* Establece el color del texto. */
+
+    font-family: inherit;
+    /* Utiliza la misma fuente del documento. */
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: left;
+    /* Alinea el texto hacia la izquierda. */
+
+    border-radius: 11px;
+    /* Redondea las esquinas. */
+
+    cursor: pointer;
+    /* Cambia el cursor para indicar que es interactivo. */
+
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
+    /* Suaviza los cambios visuales. */
+}
+
+/* Selecciona los iconos que están directamente dentro del botón. */
+.menu-item > i {
+    width: 23px;
+    min-width: 23px;
+    text-align: center;
+    font-size: 19px;
+}
+
+/* Efecto visual cuando se pasa el cursor por encima. */
+.menu-item:hover {
+    background-color: #187E56;
+    color: #FFFFFF;
+    transform: translateX(3px);
+    /* Mueve ligeramente el botón hacia la derecha. */
+}
+
+/* Efecto que aparece mientras se presiona el botón. */
+.menu-item:active {
+    background-color: #42B982;
+    color: #FFFFFF;
+    transform: scale(0.98);
+    /* Reduce ligeramente el tamaño al presionarlo. */
+}
+
+/* Estilo que indica que el botón está seleccionado con teclado. */
+.menu-item:focus-visible {
+    outline: 2px solid #A7EAC1;
+    outline-offset: 2px;
+}
+
+/* .active identifica la opción seleccionada del menú. */
+.menu-item.active {
+    background: linear-gradient(
+        100deg,
+        #159965,
+        #22A975
+    );
+
+    color: #FFFFFF;
+    font-weight: 700;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Cambia el color de la opción activa mientras se presiona. */
+.menu-item.active:active {
+    background-color: #6BD39B;
+}
+
+
+/* ==========================================================
+   8. ESTADO DE NOTIFICACIONES
+========================================================== */
+
+/*
+   .notification-status representa el pequeño indicador
+   circular que aparece junto a las notificaciones.
+*/
+
+.notification-status {
+    margin-left: auto;
+    /* Desplaza el indicador hacia el extremo derecho. */
+
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Centra el icono dentro del círculo. */
+
+    background-color: #D7F5E3;
+    color: #087C50;
+
+    border-radius: 50%;
+    /* Convierte el indicador en un círculo. */
+
+    font-size: 11px;
+}
+
+
+/* ==========================================================
+   9. PARTE INFERIOR DEL MENÚ
+========================================================== */
+
+/*
+   .sidebar-bottom agrupa los elementos que aparecen
+   en la parte inferior del menú lateral.
+*/
+
+.sidebar-bottom {
+    margin-top: auto;
+    /* Desplaza esta sección hacia la parte inferior. */
+
+    padding-top: 15px;
+}
+
+/* Estilos del botón para cerrar sesión. */
+.logout-button {
+    margin-bottom: 20px;
+    color: #E8F4ED;
+}
+
+/* Cambia el fondo cuando se pasa el cursor o se presiona. */
+.logout-button:hover,
+.logout-button:active {
+    background-color: #A83D47;
+    color: #FFFFFF;
+}
+
+/* Pie decorativo que aparece debajo del menú. */
+.sidebar-footer {
+    text-align: center;
+    padding: 17px 5px 5px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    /* Agrega una línea para separar el contenido. */
+
+    color: #D5EBDD;
+}
+
+/* Icono de planta del pie del menú. */
+.sidebar-footer i {
+    font-size: 22px;
+    color: #C4E66C;
+    margin-bottom: 7px;
+}
+
+/* Texto institucional que acompaña el icono. */
+.sidebar-footer p {
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.6;
+    /* Mejora la separación entre líneas. */
+}
+
+
+/* ==========================================================
+   10. CONTENIDO PRINCIPAL
+========================================================== */
+
+/*
+   .main-content contiene toda la información que aparece
+   a la derecha del menú lateral.
+*/
+
+.main-content {
+    flex: 1;
+    /* Ocupa el espacio restante de la pantalla. */
+
+    min-width: 0;
+    /* Evita que el contenido fuerce el ancho del diseño. */
+
+    padding: 22px 28px;
+    /* Agrega espacio alrededor de la información. */
+}
+
+
+/* ==========================================================
+   11. BARRA SUPERIOR
+========================================================== */
+
+/*
+   .topbar es la barra que contiene el buscador,
+   las notificaciones y el perfil del usuario.
+*/
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Distribuye los elementos a ambos extremos. */
+
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+/* Contenedor del buscador. */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 53%;
+    max-width: 600px;
+    height: 44px;
+
+    background-color: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 25px;
+
+    padding: 0 17px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+/* Icono de búsqueda. */
+.search-box i {
+    color: var(--verde-principal);
+    font-size: 17px;
+}
+
+/* Campo donde se escribe el texto de búsqueda. */
+.search-box input {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--texto);
+}
+
+/* Color del texto que aparece como ejemplo en el buscador. */
+.search-box input::placeholder {
+    color: #9AA69F;
+}
+
+
+/* ==========================================================
+   12. ÁREA DEL PERFIL
+========================================================== */
+
+/* Agrupa las notificaciones y los datos del usuario. */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+}
+
+/* Botón o icono superior de notificaciones. */
+.top-notification {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--verde-oscuro);
+    font-size: 21px;
+}
+
+/* Línea vertical que separa las notificaciones del perfil. */
+.top-divider {
+    height: 34px;
+    width: 1px;
+    background-color: var(--borde);
+}
+
+/* Agrupa la imagen y los datos del usuario. */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+/* Círculo que representa el avatar del usuario. */
+.avatar {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--verde-claro);
+    color: var(--verde-principal);
+
+    border-radius: 50%;
+    font-size: 19px;
+
+    border: 2px solid #C9EBD5;
+}
+
+/* Organiza el nombre y el cargo verticalmente. */
+.user-information {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Nombre que aparece en el perfil. */
+.user-information strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+/* Cargo o descripción del usuario. */
+.user-information small {
+    font-size: 11px;
+    color: var(--texto-secundario);
+}
+
+/* Flecha que acompaña el perfil. */
+.profile-arrow {
+    color: #75877C;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+
+/* ==========================================================
+   13. ENCABEZADO DEL DASHBOARD
+========================================================== */
+
+/*
+   .welcome-section contiene el título de bienvenida,
+   su descripción y el cuadro que muestra la fecha.
+*/
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+/* Agrupa el icono y los textos del encabezado. */
+.welcome-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Cuadro que contiene el icono principal. */
+.welcome-icon {
+    width: 49px;
+    height: 49px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--verde-claro);
+    color: var(--verde-principal);
+
+    border-radius: 13px;
+    font-size: 24px;
+}
+
+/* Título principal del dashboard. */
+.welcome-title h1 {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--verde-oscuro);
+    margin-bottom: 5px;
+}
+
+/* Texto descriptivo que acompaña el título. */
+.welcome-title p {
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+/* Cuadro que presenta la fecha actual o seleccionada. */
+.date-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 16px;
+
+    background-color: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* Icono de calendario. */
+.date-box i {
+    color: var(--verde-principal);
+    font-size: 16px;
+}
+
+
+/* ==========================================================
+   14. TARJETAS DE ACCESO RÁPIDO
+========================================================== */
+
+/*
+   .quick-access organiza las tarjetas que permiten
+   consultar rápidamente notificaciones, alertas y auditoría.
+*/
+
+.quick-access {
+    display: grid;
+    /* Activa CSS Grid para organizar las tarjetas. */
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Crea tres columnas del mismo tamaño. */
+
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+/* Diseño general de cada tarjeta de acceso rápido. */
+.quick-card {
+    min-width: 0;
+    min-height: 100px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    background-color: #FFFFFF;
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+
+    padding: 16px;
+
+    box-shadow: var(--sombra);
+
+    transition: background-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+/* Eleva ligeramente la tarjeta al pasar el cursor. */
+.quick-card:hover {
+    background-color: #F0FAF3;
+    transform: translateY(-3px);
+}
+
+/* Efecto visual mientras se presiona la tarjeta. */
+.quick-card:active {
+    background-color: #DDF5E7;
+    transform: scale(0.98);
+}
+
+/* Círculo que contiene el icono de cada tarjeta. */
+.quick-icon {
+    width: 47px;
+    min-width: 47px;
+    height: 47px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+/* Variante verde del icono. */
+.quick-icon.green {
+    background-color: #DDF5E7;
+    color: var(--verde-principal);
+}
+
+/* Variante clara para iconos sobre fondos oscuros. */
+.quick-icon.white {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+}
+
+/* Contenedor de los textos de cada tarjeta. */
+.quick-information {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Título de la tarjeta. */
+.quick-information h3 {
+    font-size: 13px;
+    color: var(--texto);
+    margin-bottom: 5px;
+}
+
+/* Descripción de la tarjeta. */
+.quick-information p {
+    font-size: 11px;
+    color: var(--texto-secundario);
+    line-height: 1.5;
+}
+
+/* Indicador que representa el estado de las notificaciones. */
+.online-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 6px;
+
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--verde-principal);
+}
+
+/* Estilo de las descripciones adicionales. */
+.card-description,
+.audit-description {
+    display: inline-block;
+    margin-top: 6px;
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+/* Flecha ubicada al extremo de la tarjeta. */
+.quick-arrow {
+    color: var(--verde-principal);
+    font-size: 14px;
+}
+
+/* Tarjeta especial utilizada para la auditoría. */
+.audit-card {
+    background: linear-gradient(
+        110deg,
+        #07573C,
+        #087B51
+    );
+
+    border: none;
+}
+
+/* Cambia los textos y la flecha a color blanco. */
+.audit-card .quick-information h3,
+.audit-card .quick-information p,
+.audit-card .audit-description,
+.audit-card .quick-arrow {
+    color: #FFFFFF;
+}
+
+/* Degradado que aparece al pasar el cursor sobre auditoría. */
+.audit-card:hover {
+    background: linear-gradient(
+        110deg,
+        #087B51,
+        #159965
+    );
+}
+
+
+/* ==========================================================
+   15. TARJETAS DE INDICADORES FINANCIEROS
+========================================================== */
+
+/*
+   .stats-grid organiza las tarjetas que presentan
+   información contable como ingresos, gastos, utilidad
+   y documentos registrados.
+*/
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* Distribuye los indicadores en cuatro columnas. */
+
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+/* Apariencia general de cada indicador financiero. */
+.stat-card {
+    background-color: #FFFFFF;
+
+    padding: 18px;
+
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+
+    box-shadow: var(--sombra);
+
+    transition: transform 0.25s ease,
+                background-color 0.25s ease;
+}
+
+/* Efecto de elevación al pasar el cursor. */
+.stat-card:hover {
+    transform: translateY(-3px);
+    background-color: #FAFFFB;
+}
+
+/* Organiza el icono y el indicador de tendencia. */
+.stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 14px;
+}
+
+/* Cuadro que contiene el icono financiero. */
+.stat-icon {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+    font-size: 19px;
+}
+
+/* Icono verde para información positiva. */
+.stat-icon.green {
+    background-color: #DDF5E7;
+    color: #0A925E;
+}
+
+/* Icono rosado para representar los gastos. */
+.stat-icon.pink {
+    background-color: #FCE6EC;
+    color: #D95B79;
+}
+
+/* Icono amarillo para destacar otros indicadores. */
+.stat-icon.yellow {
+    background-color: #FFF3D2;
+    color: #D69A21;
+}
+
+/* Organiza los indicadores de cambio o tendencia. */
+.trend {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Color para los resultados positivos. */
+.positive {
+    color: #16975F;
+}
+
+/* Color para los resultados negativos. */
+.negative {
+    color: #D65A6A;
+}
+
+/* Color para los indicadores sin variación destacada. */
+.neutral {
+    color: #A7877F;
+}
+
+/* Nombre o descripción del indicador financiero. */
+.stat-label {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+/* Valor principal que aparece en cada tarjeta. */
+.stat-card h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--texto);
+    margin-bottom: 7px;
+}
+
+/* Información secundaria ubicada debajo del valor. */
+.stat-card small {
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+
+/* ==========================================================
+   16. PANELES GENERALES
+========================================================== */
+
+/*
+   .panel establece el diseño compartido por los diferentes
+   cuadros grandes de información del dashboard.
+*/
+
+.panel {
+    min-width: 0;
+
+    background-color: #FFFFFF;
+    border: 1px solid var(--borde);
+
+    border-radius: 16px;
+    padding: 19px;
+
+    box-shadow: var(--sombra);
+}
+
+/* Encabezado de los paneles. */
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Agrupa el icono y el título de cada panel. */
+.heading-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilos de los iconos de los encabezados. */
+.heading-title > i {
+    font-size: 19px;
+    color: var(--verde-principal);
+}
+
+/* Títulos de los diferentes paneles. */
+.heading-title h3 {
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Textos pequeños utilizados para indicar periodos o vistas. */
+.period,
+.view-label {
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+
+/* ==========================================================
+   17. GRÁFICA DE INGRESOS Y GASTOS
+========================================================== */
+
+/*
+   Esta sección organiza visualmente la gráfica.
+   Las barras representan los ingresos y los gastos
+   correspondientes a los diferentes meses.
+*/
+
+/* Contenedor principal de la gráfica. */
+.chart-area {
+    display: flex;
+    height: 205px;
+    gap: 12px;
+}
+
+/* Números que aparecen en el eje vertical. */
+.chart-y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding-bottom: 22px;
+
+    color: var(--texto-secundario);
+    font-size: 9px;
+}
+
+/* Espacio donde se dibujan las barras de la gráfica. */
+.chart-content {
+    flex: 1;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+
+    position: relative;
+
+    border-bottom: 1px solid #DCE6DF;
+
+    /*
+       repeating-linear-gradient genera líneas horizontales
+       que sirven como referencia visual para comparar valores.
+    */
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 32px,
+        #EAF0EC 33px,
+        transparent 34px
+    );
+}
+
+/* Grupo que contiene las barras de cada mes. */
+.bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 12%;
+    height: 100%;
+
+    z-index: 1;
+}
+
+/* Contenedor de las barras de ingresos y gastos. */
+.bars {
+    height: 175px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    gap: 5px;
+    width: 100%;
+}
+
+/* Estilos generales de cada barra. */
+.bar {
+    width: 14px;
+    max-width: 45%;
+
+    border-radius: 5px 5px 0 0;
+
+    transition: opacity 0.25s ease;
+}
+
+/* Color degradado de las barras de ingresos. */
+.bar.income {
+    background: linear-gradient(
+        180deg,
+        #21AD75,
+        #087B51
+    );
+}
+
+/* Color degradado de las barras de gastos. */
+.bar.expense {
+    background: linear-gradient(
+        180deg,
+        #9CDEC0,
+        #62C49A
+    );
+}
+
+/* Nombres de los meses ubicados debajo de las barras. */
+.bar-group span {
+    margin-top: 8px;
+
+    font-size: 10px;
+    color: var(--texto-secundario);
+}
+
+/* Leyenda que explica los colores de la gráfica. */
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+
+    margin-top: 14px;
+}
+
+/* Organiza los nombres y símbolos de la leyenda. */
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 11px;
+    color: var(--texto-secundario);
+}
+
+/* Círculos que identifican los datos de la gráfica. */
+.legend-income,
+.legend-expense {
+    width: 9px;
+    height: 9px;
+
+    display: inline-block;
+    border-radius: 50%;
+}
+
+/* Color correspondiente a los ingresos. */
+.legend-income {
+    background-color: #087B51;
+}
+
+/* Color correspondiente a los gastos. */
+.legend-expense {
+    background-color: #8DD6B1;
+}
+
+
+/* ==========================================================
+   18. PANEL DE ACTIVIDAD RECIENTE
+========================================================== */
+
+/*
+   Esta sección muestra un listado de actividades realizadas
+   dentro del sistema, utilizando iconos, descripciones y horas.
+*/
+
+.activity-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenedor individual de cada actividad. */
+.activity-item {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+    padding: 12px 0;
+
+    border-bottom: 1px solid #EEF2EF;
+}
+
+/* Elimina la línea divisoria de la última actividad. */
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+/* Círculos que contienen los iconos de las actividades. */
+.activity-icon {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    font-size: 15px;
+}
+
+/* Estilo de las actividades con iconos verdes. */
+.activity-icon.green {
+    background-color: #E2F7E9;
+    color: #0A925E;
+}
+
+/* Estilo de las actividades con iconos azules. */
+.activity-icon.blue {
+    background-color: #E6F1FC;
+    color: #4386C6;
+}
+
+/* Estilo de las actividades con iconos amarillos. */
+.activity-icon.yellow {
+    background-color: #FFF2D9;
+    color: #C79226;
+}
+
+/* Contenedor de la información de cada actividad. */
+.activity-information {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Nombre de la actividad realizada. */
+.activity-information strong {
+    font-size: 11px;
+    color: var(--texto);
+}
+
+/* Descripción de la actividad. */
+.activity-information small {
+    font-size: 9px;
+    color: var(--texto-secundario);
+}
+
+/* Hora o fecha de la actividad. */
+.activity-time {
+    font-size: 9px;
+    color: #98A59D;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   19. SECCIÓN INFERIOR DEL DASHBOARD
+========================================================== */
+
+/*
+   .bottom-grid organiza tres espacios de información:
+   la tabla de clientes, el resumen de impuestos y
+   la tarjeta informativa de ARVA.
+*/
+
+.bottom-grid {
+    display: grid;
+
+    grid-template-columns: 1.25fr 1fr 0.8fr;
+    /* Distribuye las columnas en diferentes proporciones. */
+
+    gap: 17px;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================================
+   20. TABLA DE CLIENTES
+========================================================== */
+
+/*
+   Esta sección controla la apariencia de la tabla donde
+   se presentan los datos de los clientes y sus registros.
+*/
+
+/* Contenedor que permite desplazar la tabla horizontalmente. */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Estilos generales de todas las tablas. */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    /* Evita que los bordes de las celdas se dupliquen. */
+
+    text-align: left;
+}
+
+/* Encabezados de las columnas. */
+thead th {
+    padding: 11px 8px;
+
+    background-color: #F4F8F5;
+    color: #738379;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    /* Evita que los títulos se dividan en varias líneas. */
+}
+
+/* Información que aparece dentro de las celdas. */
+tbody td {
+    padding: 12px 8px;
+
+    color: var(--texto);
+    font-size: 10px;
+
+    border-bottom: 1px solid #EDF2EE;
+
+    white-space: nowrap;
+}
+
+/* Cambia el fondo cuando se pasa el cursor por una fila. */
+tbody tr:hover {
+    background-color: #F2FAF4;
+}
+
+/* Estilo general de las etiquetas de estado. */
+.status {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+/* Representa un registro que se encuentra al día. */
+.status.success {
+    background-color: #DDF5E7;
+    color: #087C50;
+}
+
+/* Representa un registro que está pendiente. */
+.status.pending {
+    background-color: #FFF0CE;
+    color: #A77820;
+}
+
+
+/* ==========================================================
+   21. RESUMEN DE IMPUESTOS
+========================================================== */
+
+/*
+   Esta sección organiza los valores de los impuestos
+   y presenta el total correspondiente.
+*/
+
+.tax-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Fila que contiene el nombre y el valor del impuesto. */
+.tax-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #EEF2EF;
+}
+
+/* Nombre de cada impuesto. */
+.tax-row span {
+    font-size: 11px;
+    color: var(--texto-secundario);
+}
+
+/* Valor correspondiente al impuesto. */
+.tax-row strong {
+    font-size: 11px;
+    color: var(--texto);
+
+    white-space: nowrap;
+}
+
+/* Contenedor destacado del total de impuestos. */
+.tax-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    padding: 13px;
+
+    border-radius: 9px;
+    background-color: #E7F7ED;
+}
+
+/* Texto que identifica el total. */
+.tax-total span {
+    font-size: 11px;
+    color: #087C50;
+    font-weight: 700;
+}
+
+/* Valor total de los impuestos. */
+.tax-total strong {
+    font-size: 14px;
+    color: #087C50;
+}
+
+/* Nota explicativa debajo del resumen. */
+.tax-note {
+    color: #87948C;
+    font-size: 9px;
+}
+
+/* Icono que acompaña la nota. */
+.tax-note i {
+    color: var(--verde-principal);
+    margin-right: 4px;
+}
+
+
+/* ==========================================================
+   22. TARJETA INFORMATIVA DE ARVA
+========================================================== */
+
+/*
+   .promo-card es una tarjeta visual que permite destacar
+   el propósito agrícola y la identidad de la aplicación.
+*/
+
+.promo-card {
+    min-height: 230px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+    /* Centra los elementos de la tarjeta. */
+
+    text-align: center;
+    padding: 20px;
+
+    position: relative;
+    overflow: hidden;
+    /* Evita que elementos decorativos sobresalgan. */
+
+    border-radius: 16px;
+
+    background: linear-gradient(
+        145deg,
+        #ECFAF0,
+        #DDF4E4
+    );
+
+    border: 1px solid #D3ECDD;
+}
+
+/* Círculo que contiene el icono principal. */
+.promo-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #C9EED5;
+    color: #087C50;
+
+    border-radius: 50%;
+    font-size: 25px;
+
+    margin-bottom: 14px;
+}
+
+/* Título de la tarjeta informativa. */
+.promo-card h3 {
+    font-size: 14px;
+    color: #07583C;
+    margin-bottom: 9px;
+}
+
+/* Descripción del propósito de ARVA. */
+.promo-card p {
+    color: #617D6B;
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    max-width: 230px;
+}
+
+/* Grupo de hojas decorativas. */
+.promo-decoration {
+    display: flex;
+    gap: 15px;
+
+    margin-top: 15px;
+
+    color: #55A66C;
+    font-size: 20px;
+}
+
+
+/* ==========================================================
+   23. PIE DE PÁGINA
+========================================================== */
+
+/*
+   .main-footer corresponde a la parte final del dashboard.
+   Allí se muestra el nombre del sistema y su frase institucional.
+*/
+
+.main-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px 5px;
+
+    border-top: 1px solid var(--borde);
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+/* Organiza el texto y el icono del pie de página. */
+.main-footer p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Icono que acompaña el nombre de ARVA. */
+.main-footer i {
+    color: var(--verde-principal);
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   24. ADAPTACIÓN PARA TABLETAS
+========================================================== */
+
+/*
+   @media permite establecer estilos dependiendo del tamaño
+   de la pantalla.
+
+   En este caso, las siguientes modificaciones se aplican
+   cuando el ancho de la pantalla es de 1100 píxeles o menos.
+*/
+
+@media screen and (max-width: 1100px) {
+
+    /* Reduce el ancho del menú lateral. */
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    /* Ajusta los espacios del contenido principal. */
+    .main-content {
+        padding: 20px;
+    }
+
+    /* Organiza los indicadores financieros en dos columnas. */
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Organiza la sección inferior en dos columnas. */
+    .bottom-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* La tarjeta informativa ocupa dos columnas. */
+    .promo-card {
+        grid-column: span 2;
+    }
+}
+
+
+/* ==========================================================
+   25. ADAPTACIÓN PARA PANTALLAS MEDIANAS
+========================================================== */
+
+/*
+   Estos estilos se aplican cuando la pantalla tiene
+   un ancho de 800 píxeles o menos.
+*/
+
+@media screen and (max-width: 800px) {
+
+    /* Reduce el tamaño del menú lateral. */
+    .sidebar {
+        width: 190px;
+        min-width: 190px;
+
+        padding: 20px 10px;
+    }
+
+    /* Reduce el espacio entre iconos y textos del menú. */
+    .menu-item {
+        gap: 10px;
+        font-size: 12px;
+        padding: 11px 10px;
+    }
+
+    /* Reduce los espacios del contenido principal. */
+    .main-content {
+        padding: 17px;
+    }
+
+    /* Las tarjetas rápidas pasan a una sola columna. */
+    .quick-access {
+        grid-template-columns: 1fr;
+    }
+
+    /*
+       Si existe un contenedor llamado dashboard-grid,
+       su contenido se organiza en una sola columna.
+    */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduce el tamaño del título principal. */
+    .welcome-title h1 {
+        font-size: 21px;
+    }
+
+    /* Ajusta la descripción del logo. */
+    .logo-description {
+        font-size: 10px;
+    }
+}
+
+
+/* ==========================================================
+   26. ADAPTACIÓN PARA CELULARES
+========================================================== */
+
+/*
+   Cuando el ancho de la pantalla es de 600 píxeles o menos,
+   el diseño cambia para facilitar su visualización desde
+   teléfonos celulares.
+*/
+
+@media screen and (max-width: 600px) {
+
+    /* Organiza el menú y el contenido verticalmente. */
+    .app-container {
+        flex-direction: column;
+    }
+
+    /* El menú ocupa todo el ancho de la pantalla. */
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+        min-width: 100%;
+
+        height: auto;
+        min-height: auto;
+
+        padding: 15px;
+    }
+
+    /* Reduce el espacio inferior del contenedor del logo. */
+    .logo-container {
+        margin-bottom: 18px;
+    }
+
+    /* Ajusta el tamaño de la imagen del logo. */
+    .logo-arva {
+        width: 85px;
+        height: 85px;
+    }
+
+    /* Ajusta el tamaño del nombre de ARVA. */
+    .logo-container h2 {
+        font-size: 22px;
+    }
+
+    /* Organiza las opciones del menú en dos columnas. */
+    .menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 7px;
+    }
+
+    /* Reduce el tamaño de los botones del menú. */
+    .menu-item {
+        min-height: 43px;
+        font-size: 11px;
+    }
+
+    /* Oculta el texto decorativo para ahorrar espacio. */
+    .sidebar-footer {
+        display: none;
+    }
+
+    /* Ajusta la sección inferior del menú. */
+    .sidebar-bottom {
+        margin-top: 10px;
+    }
+
+    /* Reduce los espacios del contenido. */
+    .main-content {
+        padding: 15px;
+    }
+
+    /* Coloca los elementos de la barra superior verticalmente. */
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* El buscador ocupa todo el ancho disponible. */
+    .search-box {
+        width: 100%;
+        max-width: none;
+    }
+
+    /* Alinea el perfil y las notificaciones a la derecha. */
+    .user-area {
+        justify-content: flex-end;
+    }
+
+    /* Coloca el encabezado en una columna. */
+    .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Los indicadores financieros aparecen en una columna. */
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* La sección inferior también utiliza una columna. */
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* La tarjeta promocional ocupa su tamaño normal. */
+    .promo-card {
+        grid-column: auto;
+    }
+
+    /* Reduce el tamaño del título. */
+    .welcome-title h1 {
+        font-size: 19px;
+    }
+
+    /* Organiza el pie de página verticalmente. */
+    .main-footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
+
+
+/* ==========================================================
+   27. EFECTOS VISUALES DE LOS ELEMENTOS INTERACTIVOS
+========================================================== */
+
+/*
+   Esta última sección reúne algunos efectos visuales
+   que permiten identificar cuándo el usuario pasa el cursor
+   o presiona determinados elementos de la aplicación.
+
+   Estos efectos son únicamente visuales. No realizan
+   operaciones ni guardan información por sí mismos.
+*/
+
+/* Cambia el fondo de las tarjetas cuando se presionan. */
+.quick-card:active,
+.stat-card:active {
+    background-color: #E4F7EA;
+}
+
+/* Cambia el fondo del cuadro de fecha al presionarlo. */
+.date-box:active {
+    background-color: #DDF5E7;
+}
+
+/* Cambia el color de los botones del menú al presionarlos. */
+.menu-item:active {
+    background-color: #39B67B;
+    color: #FFFFFF;
+}
+
+/* Destaca el buscador cuando el usuario escribe en él. */
+.search-box:focus-within {
+    border-color: #3BA979;
+
+    box-shadow: 0 0 0 3px rgba(37, 157, 99, 0.10);
+}
+
+/* Agrega transiciones suaves a los iconos. */
+.menu-item i,
+.quick-icon,
+.stat-icon {
+    transition: color 0.25s ease,
+                background-color 0.25s ease;
+}
