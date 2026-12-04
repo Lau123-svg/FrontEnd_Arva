@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARVA - Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Símbolo reutilizable para las mini gráficas de las tarjetas -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 120 50">
+      <path class="fill" d="M0 46 C20 40 30 30 45 34 S70 22 85 18 S105 10 120 6 V50 H0Z"/>
+      <path class="line" d="M0 46 C20 40 30 30 45 34 S70 22 85 18 S105 10 120 6"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+
+    <!-- Fondo oscuro cuando el menú está abierto en el celular -->
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ===================== BARRA LATERAL ===================== -->
+     <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="Imagenes/logo.png" alt="Logo ARVA" class="brand-logo">
+        <span>ARVA</span>
+      </div>
+
+      <nav class="menu">
+        <a href="#" class="active"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a href="#"><i class="fa-solid fa-user-group"></i>Usuarios</a>
+        <a href="#"><i class="fa-solid fa-credit-card"></i>Planes y Pagos</a>
+        <a href="#"><i class="fa-solid fa-leaf"></i>Agricultores</a>
+        <a href="#"><i class="fa-solid fa-file-lines"></i>Reportes</a>
+        <a href="#"><i class="fa-solid fa-chart-column"></i>Estadísticas</a>
+        <a href="#"><i class="fa-solid fa-bell"></i>Notificaciones</a>
+        <a href="#"><i class="fa-solid fa-gear"></i>Configuración</a>
+        <a href="#"><i class="fa-solid fa-right-from-bracket"></i>Cerrar sesión</a>
+      </nav>
+
+      <div class="side-deco">
+        <p>Por un campo<br>más conectado</p>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+    <main class="main">
+
+      <!-- Colinas decorativas del encabezado -->
+      <div class="landscape" aria-hidden="true">
+        <svg viewBox="0 0 760 240" preserveAspectRatio="xMaxYMin slice" width="100%" height="100%">
+          <path d="M0 150 C120 100 220 140 340 110 S560 70 760 120 V240 H0Z" fill="#d7ecc0"/>
+          <path d="M0 185 C140 140 260 180 400 150 S620 110 760 160 V240 H0Z" fill="#b4dc8c"/>
+          <path d="M0 215 C160 175 300 210 440 185 S640 150 760 195 V240 H0Z" fill="#8cc865"/>
+        </svg>
+      </div>
+
+      <!-- Barra superior -->
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+
+        
+        <div class="top-right">
+          <button class="bell" aria-label="Notificaciones">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge">3</span>
+          </button>
+          <div class="user">
+            <span class="avatar"><i class="fa-solid fa-user"></i></span>
+            <span class="user-name">Administrador</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Saludo -->
+      <div class="hero">
+        <h1>¡Hola, Administrador! </h1>
+        <p>Aquí tienes un resumen general del sistema.</p>
+        <span class="underline"></span>
+      </div>
+
+      <!-- Tarjetas de resumen (en el celular se deslizan hacia los lados) -->
+      <section class="kpis">
+        <article class="card kpi">
+          <span class="kpi-icon"><i class="fa-solid fa-users"></i></span>
+          <div>
+            <small>Usuarios Totales</small>
+            <strong>1.250</strong>
+            <em>↑ +12%</em>
+          </div>
+          <svg class="spark"><use href="#spark"/></svg>
+        </article>
+
+        <article class="card kpi">
+          <span class="kpi-icon"><i class="fa-solid fa-leaf"></i></span>
+          <div>
+            <small>Agricultores</small>
+            <strong>892</strong>
+            <em>↑ +8%</em>
+          </div>
+          <svg class="spark"><use href="#spark"/></svg>
+        </article>
+
+        <article class="card kpi">
+          <span class="kpi-icon"><i class="fa-solid fa-credit-card"></i></span>
+          <div>
+            <small>Planes Activos</small>
+            <strong>210</strong>
+            <em>↑ +10%</em>
+          </div>
+          <svg class="spark"><use href="#spark"/></svg>
+        </article>
+
+        <article class="card kpi">
+          <span class="kpi-icon dark"><i class="fa-solid fa-dollar-sign"></i></span>
+          <div>
+            <small>Ingresos Totales</small>
+            <strong>$1.470</strong>
+            <em>↑ +15%</em>
+          </div>
+          <svg class="spark"><use href="#spark"/></svg>
+        </article>
+      </section>
+
+      <!-- Fila 2: crecimiento + alertas -->
+      <section class="row row-2">
+
+        <article class="card">
+          <div class="card-head">
+            <h2><i class="fa-solid fa-chart-simple"></i>Crecimiento de usuarios</h2>
+            <button class="select">Últimos 6 meses <i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+
+          <div class="chart-scroll">
+            <svg class="growth" viewBox="0 0 800 260">
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2e7d32" stop-opacity=".25"/>
+                  <stop offset="1" stop-color="#2e7d32" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <g class="grid">
+                <line x1="70" x2="780" y1="10"  y2="10"/>
+                <line x1="70" x2="780" y1="60"  y2="60"/>
+                <line x1="70" x2="780" y1="110" y2="110"/>
+                <line x1="70" x2="780" y1="160" y2="160"/>
+                <line x1="70" x2="780" y1="210" y2="210"/>
+              </g>
+
+              <g class="axis" text-anchor="end">
+                <text x="60" y="14">1.000</text>
+                <text x="60" y="64">750</text>
+                <text x="60" y="114">500</text>
+                <text x="60" y="164">250</text>
+                <text x="60" y="214">0</text>
+              </g>
+
+              <g class="axis" text-anchor="middle">
+                <text x="70"  y="244">Jun</text>
+                <text x="206" y="244">Jul</text>
+                <text x="342" y="244">Ago</text>
+                <text x="478" y="244">Sep</text>
+                <text x="614" y="244">Oct</text>
+                <text x="750" y="244">Nov</text>
+              </g>
+
+              <path fill="url(#g)" d="M70 126 C130 126 150 74 206 74 S290 96 342 96 S420 64 478 64 S560 44 614 44 S700 18 750 18 V210 H70Z"/>
+              <path fill="none" stroke="#1b5e20" stroke-width="3" d="M70 126 C130 126 150 74 206 74 S290 96 342 96 S420 64 478 64 S560 44 614 44 S700 18 750 18"/>
+              <g fill="#1b5e20">
+                <circle cx="70"  cy="126" r="5"/>
+                <circle cx="206" cy="74"  r="5"/>
+                <circle cx="342" cy="96"  r="5"/>
+                <circle cx="478" cy="64"  r="5"/>
+                <circle cx="614" cy="44"  r="5"/>
+                <circle cx="750" cy="18"  r="5"/>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2><i class="fa-solid fa-bell gold"></i>Alertas</h2>
+            <a href="#" class="link">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <ul class="alerts">
+            <li>
+              <span class="ico red"><i class="fa-solid fa-exclamation"></i></span>
+              <div><b>Reportes pendientes</b><small>Tienes 3 reportes sin revisar</small></div>
+              <span class="pill red">Hace 1 h</span>
+            </li>
+            <li>
+              <span class="ico blue"><i class="fa-solid fa-info"></i></span>
+              <div><b>Pago por verificar</b><small>Un nuevo pago requiere revisión</small></div>
+              <span class="pill blue">Hace 3 h</span>
+            </li>
+            <li>
+              <span class="ico green"><i class="fa-solid fa-check"></i></span>
+              <div><b>Sistema actualizado</b><small>El sistema se actualizó correctamente</small></div>
+              <span class="pill green">Ayer</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Fila 3: roles + ingresos + actividad -->
+      <section class="row row-3">
+
+        <article class="card">
+          <div class="card-head">
+            <h2><i class="fa-solid fa-users"></i>Distribución por rol</h2>
+          </div>
+          <div class="role">
+            <div class="donut">
+              <div><b>1.250</b><small>Total</small></div>
+            </div>
+            <ul class="legend">
+              <li><i style="background:#1b5e20"></i>Agricultores<b>53%</b></li>
+              <li><i style="background:#43a047"></i>Contadores<b>18%</b></li>
+              <li><i style="background:#a5d66f"></i>Administradores<b>29%</b></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2><i class="fa-solid fa-arrow-trend-up"></i>Ingresos mensuales</h2>
+            <button class="select">Este año <i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+
+          <svg class="bars-chart" viewBox="0 0 400 250">
+            <defs>
+              <linearGradient id="gb1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6fbf73"/>
+                <stop offset="1" stop-color="#4caf50"/>
+              </linearGradient>
+              <linearGradient id="gb2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2e7d32"/>
+                <stop offset="1" stop-color="#43a047"/>
+              </linearGradient>
+            </defs>
+
+            <g class="grid">
+              <line x1="50" x2="395" y1="20"  y2="20"/>
+              <line x1="50" x2="395" y1="83"  y2="83"/>
+              <line x1="50" x2="395" y1="147" y2="147"/>
+              <line x1="50" x2="395" y1="210" y2="210"/>
+            </g>
+
+            <g class="axis" text-anchor="end">
+              <text x="40" y="25">3M</text>
+              <text x="40" y="88">2M</text>
+              <text x="40" y="152">1M</text>
+              <text x="40" y="215">0M</text>
+            </g>
+
+            <path fill="url(#gb1)" d="M60 210 V127 Q60 121 66 121 H91 Q97 121 97 127 V210Z"/>
+            <path fill="url(#gb1)" d="M117 210 V108 Q117 102 123 102 H148 Q154 102 154 108 V210Z"/>
+            <path fill="url(#gb1)" d="M173 210 V89 Q173 83 179 83 H204 Q210 83 210 89 V210Z"/>
+            <path fill="url(#gb1)" d="M230 210 V75 Q230 69 236 69 H261 Q267 69 267 75 V210Z"/>
+            <path fill="url(#gb1)" d="M287 210 V58 Q287 52 293 52 H318 Q324 52 324 58 V210Z"/>
+            <path fill="url(#gb2)" d="M343 210 V39 Q343 33 349 33 H374 Q380 33 380 39 V210Z"/>
+
+            <rect x="337" y="2" width="50" height="22" rx="7" fill="#1b5e20"/>
+            <text x="362" y="18" text-anchor="middle" class="tip">2.8M</text>
+
+            <g class="axis" text-anchor="middle">
+              <text x="79"  y="234">Jul</text>
+              <text x="136" y="234">Ago</text>
+              <text x="192" y="234">Sep</text>
+              <text x="249" y="234">Oct</text>
+              <text x="306" y="234">Nov</text>
+              <text x="362" y="234">Dic</text>
+            </g>
+          </svg>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2><i class="fa-regular fa-clock"></i>Actividad reciente</h2>
+            <a href="#" class="link">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <ul class="timeline">
+            <li>
+              <span class="ico blue"><i class="fa-solid fa-user"></i></span>
+              <div><b>Nuevo usuario registrado</b><small>Hace 5 min · María López</small></div>
+            </li>
+            <li>
+              <span class="ico green"><i class="fa-solid fa-leaf"></i></span>
+              <div><b>Agricultor agregó un plan</b><small>Hace 15 min · Plan Básico</small></div>
+            </li>
+            <li>
+              <span class="ico blue"><i class="fa-solid fa-file-lines"></i></span>
+              <div><b>Reporte de incidencia enviado</b><small>Hace 30 min · Zona: Tolima</small></div>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Banner final -->
+      <footer class="banner">
+        <i class="fa-solid fa-seedling"></i>
+        <div>
+          <b>Juntos por un campo más conectado</b>
+          <small>Tecnología al servicio del agricultor 💚</small>
+        </div>
+    
+        <i class="fa-solid fa-tractor tractor"></i>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Abrir y cerrar el menú en el celular -->
+  <script>
+    (function () {
+      var sidebar = document.getElementById('sidebar');
+      var scrim   = document.getElementById('scrim');
+      var btn     = document.getElementById('menuBtn');
+
+      function abrir()  { sidebar.classList.add('open');    scrim.classList.add('show'); }
+      function cerrar() { sidebar.classList.remove('open'); scrim.classList.remove('show'); }
+
+      btn.addEventListener('click', abrir);
+      scrim.addEventListener('click', cerrar);
+      sidebar.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', cerrar);
+      });
+    })();
+  </script>
+
+</body>
+</html>
