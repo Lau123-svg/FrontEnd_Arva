@@ -1,0 +1,915 @@
+/* =========================================================
+   VARIABLES Y BASE
+   ========================================================= */
+:root {
+  --verde-oscuro: #1b5e20;
+  --verde-lateral: #1e6b2e;
+  --verde: #2e7d32;
+  --verde-medio: #43a047;
+  --verde-claro: #a5d66f;
+  --verde-suave: #e6f2e0;
+  --fondo: #f1f7ee;
+  --texto: #1c2b1f;
+  --gris: #5f6b61;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  font-family: "Segoe UI","Poppins",Arial,sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+
+/* Barras de desplazamiento delgadas y verdes */
+.sidebar,
+.main,
+.kpis,
+.chart-scroll {
+  scrollbar-width: thin;
+}
+.main {
+  scrollbar-color: #9ccc8a transparent;
+}
+.sidebar {
+  scrollbar-color: rgba(255,255,255,.35) transparent;
+}
+.main::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar,
+.chart-scroll::-webkit-scrollbar,
+.kpis::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.main::-webkit-scrollbar-thumb,
+.chart-scroll::-webkit-scrollbar-thumb,
+.kpis::-webkit-scrollbar-thumb {
+  background: #9ccc8a;
+  border-radius: 8px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,.35);
+  border-radius: 8px;
+}
+
+/* =========================================================
+   ESTRUCTURA GENERAL
+   Escritorio: menú a la izquierda y contenido a la derecha,
+   cada uno con su propio desplazamiento.
+   ========================================================= */
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =========================================================
+   BARRA LATERAL
+   ========================================================= */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  height: 100%;
+  background: var(--verde-lateral);
+  color: #fff;
+  padding: 24px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.sidebar > * {
+  flex-shrink: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 0 24px 12px;
+  font-size: 32px;
+  font-weight: 800;
+}
+.brand-logo {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+  border: 3px solid #fff;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 17px;
+  color: #e9f5e6;
+  transition: background .2s;
+}
+.menu a i {
+  width: 28px;
+  font-size: 22px;
+  text-align: center;
+}
+.menu a:hover {
+  background: rgba(255,255,255,.1);
+}
+.menu a.active {
+  background: #4b9558;
+  font-weight: 700;
+  color: #fff;
+}
+.badge {
+  background: #f44336;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+}
+.side-deco {
+  margin-top: auto;
+  min-height: 190px;
+  position: relative;
+  background:
+    radial-gradient(ellipse 90px 40px at 70% 40%,#4fa05a 98%,transparent 100%),
+    radial-gradient(ellipse 160px 60px at 30% 100%,#17562a 98%,transparent 100%);
+}
+.side-deco p {
+  position: absolute;
+  left: 14px;
+  bottom: 30px;
+  font-family: "Brush Script MT",cursive;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.2;
+  transform: rotate(-8deg);
+  color: #eaf6e6;
+}
+.scrim {
+  display: none;
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL
+   ========================================================= */
+.main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 22px 24px 20px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--fondo);
+}
+.main > *:not(.landscape) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Colinas decorativas del encabezado */
+.main > .landscape {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  max-width: 760px;
+  height: 240px;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent);
+  mask-image: linear-gradient(to left, #000 55%, transparent);
+}
+
+/* ---------- Barra superior ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.menu-btn {
+  display: none;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--verde-oscuro);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(30,90,40,.12);
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 480px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 26px;
+  height: 50px;
+  background: #fff;
+  border: 2px solid #dfe8dc;
+  border-radius: 30px;
+  color: #333;
+}
+.search input {
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 16px;
+  width: 100%;
+  min-width: 0;
+  color: var(--texto);
+}
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+.bell {
+  position: relative;
+  background: #fff;
+  border: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+}
+.bell .badge {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  padding: 6px 18px 6px 8px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2d3a30;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+/* ---------- Saludo ---------- */
+.hero {
+  margin: 26px 0 18px;
+}
+.hero h1 {
+  font-size: 34px;
+  font-weight: 800;
+  color: #143d1c;
+}
+.hero p {
+  font-size: 17px;
+  margin-top: 2px;
+}
+.underline {
+  display: block;
+  width: 52px;
+  height: 3px;
+  background: var(--verde);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+/* ---------- Tarjeta genérica ---------- */
+.card {
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 4px 14px rgba(30,90,40,.08);
+  padding: 22px;
+  min-width: 0;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.card-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.card-head h2 i {
+  color: var(--verde);
+  font-size: 24px;
+}
+.card-head h2 i.gold {
+  color: #f2b01e;
+}
+.select {
+  background: var(--verde-suave);
+  border: 0;
+  border-radius: 20px;
+  padding: 9px 18px;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.link {
+  color: var(--verde);
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TARJETAS DE RESUMEN (KPIs)
+   ========================================================= */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.kpi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #dcedd5;
+  color: #2e6b38;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  flex-shrink: 0;
+}
+.kpi-icon.dark {
+  background: #d6ead1;
+  color: #1b5e20;
+}
+.kpi small {
+  display: block;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.kpi strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1.1;
+}
+.kpi em {
+  font-style: normal;
+  color: var(--verde);
+  font-weight: 700;
+  font-size: 16px;
+}
+.spark {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  width: 34%;
+  height: 44px;
+}
+#spark .fill {
+  fill: rgba(76,175,80,.15);
+}
+#spark .line {
+  fill: none;
+  stroke: var(--verde-medio);
+  stroke-width: 2;
+}
+
+/* =========================================================
+   FILAS DE GRÁFICOS
+   ========================================================= */
+.row {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.row-2 {
+  grid-template-columns: 1.7fr 1fr;
+}
+.row-3 {
+  grid-template-columns: 1fr 1.25fr 1fr;
+}
+.row-3 .card {
+  min-height: 310px;
+}
+
+/* ---------- Crecimiento de usuarios ---------- */
+.chart-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.growth {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.growth .grid line,
+.bars-chart .grid line {
+  stroke: #e3e8e1;
+}
+.growth .axis text {
+  font-size: 15px;
+  fill: #222;
+}
+
+/* ---------- Alertas y actividad ---------- */
+.alerts li,
+.timeline li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+}
+.alerts li + li {
+  border-top: 1px solid #edf0ec;
+}
+.alerts div,
+.timeline div {
+  flex: 1;
+  min-width: 0;
+}
+.alerts b,
+.timeline b {
+  display: block;
+  font-size: 17px;
+}
+.alerts small,
+.timeline small {
+  color: var(--gris);
+  font-size: 15px;
+}
+.ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.ico.red   { background: #fde5e5; color: #e53935; }
+.ico.blue  { background: #e1effc; color: #1e88e5; }
+.ico.green { background: #dcedd5; color: #2e7d32; }
+.pill {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill.red   { background: #fde5e5; color: #e53935; }
+.pill.blue  { background: #e1effc; color: #1e88e5; }
+.pill.green { background: #e3f1dc; color: #2e7d32; }
+
+/* ---------- Distribución por rol ---------- */
+.role {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-top: 10px;
+}
+.donut {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    var(--verde-oscuro) 0 53%,
+    var(--verde-medio) 53% 71%,
+    var(--verde-claro) 71% 100%
+  );
+}
+.donut div {
+  width: 108px;
+  height: 108px;
+  background: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.donut b {
+  font-size: 26px;
+}
+.donut small {
+  color: var(--gris);
+  font-size: 15px;
+}
+.legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.legend i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.legend b {
+  margin-left: auto;
+  padding-left: 14px;
+  font-size: 17px;
+}
+
+/* ---------- Ingresos mensuales (barras) ---------- */
+.bars-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+.bars-chart .axis text {
+  font-size: 13px;
+  fill: #222;
+}
+.bars-chart .tip {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+/* ---------- Actividad reciente ---------- */
+.timeline {
+  position: relative;
+  margin-left: 22px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 30px;
+  bottom: 30px;
+  width: 2px;
+  background: #cfe3c8;
+}
+.timeline li {
+  position: relative;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -23px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--verde);
+  border: 2px solid #fff;
+}
+.timeline .ico {
+  width: 46px;
+  height: 46px;
+  font-size: 19px;
+}
+
+/* =========================================================
+   BANNER FINAL
+   ========================================================= */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 28px;
+  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg,#e0f0d6,#cfe7c0);
+}
+.banner > i:first-child {
+  font-size: 40px;
+  color: var(--verde);
+}
+.banner b {
+  display: block;
+  font-size: 19px;
+}
+.banner small {
+  font-size: 15px;
+}
+.tractor {
+  margin-left: auto;
+  margin-right: 90px;
+  font-size: 34px;
+  color: #1b5e20;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Pantallas medianas ---------- */
+@media (max-width: 1500px) {
+  .row-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .row-3 .card:last-child {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .row-2,
+  .row-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Celular y tablet: menú deslizable ---------- */
+@media (max-width: 900px) {
+
+  /* La página completa se desplaza con el dedo */
+  .app {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .main {
+    height: auto;
+    overflow: visible;
+    padding: 16px 14px 20px;
+  }
+
+  /* El menú aparece desde la izquierda */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 280px;
+    max-width: 85vw;
+    height: 100%;
+    transform: translateX(-100%);
+    transition: transform .28s ease;
+    box-shadow: none;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 8px 0 30px rgba(0,0,0,.3);
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(0,0,0,.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .28s ease;
+  }
+  .scrim.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Barra superior fija arriba al desplazarse */
+  .topbar {
+    position: sticky !important;
+    top: 0;
+    z-index: 40 !important;
+    margin: -16px -14px 0;
+    padding: 12px 14px;
+    background: rgba(241,247,238,.94);
+    backdrop-filter: blur(6px);
+  }
+  .menu-btn {
+    display: grid;
+    place-items: center;
+  }
+  .search {
+    flex: 1;
+    width: auto;
+    height: 46px;
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .top-right {
+    margin-left: 0;
+    gap: 10px;
+  }
+  .bell {
+    width: 46px;
+    height: 46px;
+  }
+  .user {
+    padding: 4px;
+  }
+  .user-name,
+  .user > .fa-chevron-down {
+    display: none;
+  }
+
+  .main > .landscape {
+    width: 100%;
+    height: 170px;
+  }
+  .hero {
+    margin: 20px 0 14px;
+  }
+  .hero h1 {
+    font-size: 26px;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+
+  /* Tarjetas de resumen: fila que se desliza hacia los lados */
+  .kpis {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding: 4px 2px 12px;
+    margin: 0 -14px 6px;
+    padding-left: 14px;
+    padding-right: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .kpi {
+    flex: 0 0 82%;
+    max-width: 320px;
+    scroll-snap-align: center;
+  }
+
+  .card {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .card-head {
+    flex-wrap: wrap;
+  }
+  .card-head h2 {
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  /* El gráfico de líneas se desliza si no cabe */
+  .growth {
+    min-width: 560px;
+  }
+
+  /* Alertas: la etiqueta de tiempo pasa debajo si no cabe */
+  .alerts li {
+    flex-wrap: wrap;
+  }
+  .alerts div {
+    flex: 1 1 calc(100% - 70px);
+  }
+  .alerts .pill {
+    margin-left: 66px;
+  }
+
+  .role {
+    flex-direction: column;
+    gap: 22px;
+  }
+  .legend {
+    width: 100%;
+  }
+  .row-3 .card {
+    min-height: 0;
+  }
+
+  .banner {
+    padding: 16px 18px;
+  }
+  .banner b {
+    font-size: 16px;
+  }
+  .tractor {
+    margin-right: 0;
+    font-size: 28px;
+  }
+}
+
+/* ---------- Celulares pequeños ---------- */
+@media (max-width: 400px) {
+  .kpi {
+    flex-basis: 88%;
+  }
+  .hero h1 {
+    font-size: 23px;
+  }
+}
+
+/* ---------- Distribución por rol ---------- */
+.role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 10px;
+}
+.donut {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    var(--verde-oscuro) 0 53%,
+    var(--verde-medio) 53% 71%,
+    var(--verde-claro) 71% 100%
+  );
+}
+.donut div {
+  width: 96px;
+  height: 96px;
+  background: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.donut b {
+  font-size: 24px;
+}
+.legend {
+  flex: 1 1 190px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.legend b {
+  margin-left: auto;
+  padding-left: 10px;
+  font-size: 16px;
+  flex-shrink: 0;
+}
