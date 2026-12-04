@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<!-- Esta etiqueta indica que el documento está creado utilizando HTML5. -->
+
+<html lang="es">
+<!-- La etiqueta html contiene todo el código de la página.
+     El atributo lang="es" indica que el idioma principal es español. -->
+
+<head>
+    <!-- La etiqueta head contiene información de configuración
+         que utiliza el navegador, pero que no aparece directamente
+         como contenido dentro de la página. -->
+
+    <!-- Define los caracteres para que se visualicen correctamente
+         las tildes, la letra ñ y otros caracteres especiales. -->
+    <meta charset="UTF-8">
+
+    <!-- Permite que el diseño se adapte a diferentes tamaños de pantalla,
+         como computadores, tabletas y celulares. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Describe brevemente el contenido y la función de la aplicación ARVA. -->
+    <meta name="description" content="ARVA, sistema de gestión agrícola y contable">
+
+    <!-- Define el título que aparece en la pestaña del navegador. -->
+    <title>ARVA | Dashboard Contable</title>
+
+    <!-- Conecta este archivo HTML con la hoja de estilos CSS.
+         El archivo estilos.css contiene los colores, tamaños,
+         posiciones y diseños de los elementos de la página. -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- Permite utilizar los iconos de Font Awesome dentro de la aplicación.
+         Por ejemplo, los iconos de inicio, usuarios, calendario y configuración. -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Estas etiquetas permiten cargar la fuente Inter desde Google Fonts.
+         La fuente ayuda a que los textos tengan una apariencia moderna y legible. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Importa diferentes grosores de la fuente Inter para utilizarlos
+         en títulos, subtítulos y textos normales. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+<!-- La etiqueta de cierre head indica que termina la configuración
+     y comienza el contenido visible de la página. -->
+
+
+<body>
+<!-- La etiqueta body contiene todo lo que el usuario puede visualizar
+     e interactuar dentro de la página web. -->
+
+
+    <!-- ==================================================
+         CONTENEDOR GENERAL DE TODA LA APLICACIÓN
+         Organiza el menú lateral y el contenido principal.
+    =================================================== -->
+
+    <div class="app-container">
+    <!-- La etiqueta div crea un contenedor para agrupar otros elementos.
+         La clase app-container permite darle estilos desde el archivo CSS. -->
+
+
+        <!-- ==================================================
+             MENÚ LATERAL DE NAVEGACIÓN
+             Contiene el logo y las opciones principales de ARVA.
+        =================================================== -->
+
+        <aside class="sidebar">
+        <!-- La etiqueta aside representa un contenido complementario.
+             En este caso se utiliza para crear el menú lateral
+             que permite navegar por las diferentes opciones del sistema. -->
+
+
+            <!-- LOGO Y NOMBRE DE LA APLICACIÓN ARVA -->
+
+            <div class="logo-container">
+            <!-- Este contenedor agrupa la imagen del logo y el nombre
+                 de la aplicación para mostrarlos juntos. -->
+
+                <!-- Muestra la imagen del logo de ARVA.
+                     src indica la ubicación de la imagen.
+                     alt proporciona una descripción por si la imagen
+                     no puede cargarse o para lectores de pantalla.
+                     class permite aplicar estilos desde CSS. -->
+                <img src="imagenes/logo-arva.jpg"
+                     alt="Logo ARVA"
+                     class="logo-arva">
+
+                <!-- Agrupa el nombre y la descripción de ARVA. -->
+                <div class="logo-text">
+
+                    <!-- h2 representa un título de segundo nivel.
+                         Aquí se utiliza para mostrar el nombre ARVA. -->
+                    <h2>ARVA</h2>
+
+                    <!-- span permite agrupar un texto corto
+                         para darle formato sin crear otro bloque. -->
+                    <span>Sistema De Gestión Agrícola</span>
+
+                </div>
+                <!-- Cierra el contenedor del texto del logo. -->
+
+            </div>
+            <!-- Cierra el contenedor del logo. -->
+
+
+            <!-- MENÚ PRINCIPAL -->
+
+            <nav class="menu">
+            <!-- La etiqueta nav identifica una sección de navegación.
+                 Aquí contiene los botones que representan las opciones
+                 principales del sistema ARVA. -->
+
+
+                <!-- BOTÓN DE ACCESO AL DASHBOARD -->
+
+                <button type="button" class="menu-item active">
+                    <!-- button crea un botón que puede utilizarse
+                         para realizar una acción.
+                         type="button" evita que se comporte como un botón
+                         de envío de formulario.
+                         La clase active indica que esta opción está seleccionada. -->
+
+                    <!-- i se utiliza para mostrar un icono de Font Awesome.
+                         fa-house representa el icono de una casa. -->
+                    <i class="fa-solid fa-house"></i>
+
+                    <!-- span contiene el nombre de la opción del menú. -->
+                    <span>Dashboard</span>
+
+                </button>
+                <!-- Cierra el botón del Dashboard. -->
+
+
+                <!-- BOTÓN DE FINANZAS -->
+
+                <button type="button" class="menu-item">
+                    <!-- Este botón representa el acceso a la sección financiera. -->
+
+                    <!-- Icono de gráfico circular de Font Awesome. -->
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <!-- Nombre de la opción. -->
+                    <span>Finanzas</span>
+
+                </button>
+
+
+                <!-- BOTÓN DE SOPORTE -->
+
+                <button type="button" class="menu-item">
+                    <!-- Representa la opción de soporte y asistencia al usuario. -->
+
+                    <!-- Icono de audífonos que identifica el soporte. -->
+                    <i class="fa-solid fa-headset"></i>
+
+                    <span>Soporte</span>
+
+                </button>
+
+
+                <!-- BOTÓN DE NOTIFICACIONES -->
+
+                <button type="button" class="menu-item">
+                    <!-- Permite identificar la sección de notificaciones. -->
+
+                    <!-- Icono de campana. -->
+                    <i class="fa-solid fa-bell"></i>
+
+                    <span>Notificaciones</span>
+
+             
+
+                </button>
+
+
+                <!-- BOTÓN DE CONFIGURACIÓN -->
+
+                <button type="button" class="menu-item">
+                    <!-- Permite identificar la sección de configuración general. -->
+
+                    <!-- Icono de engranaje. -->
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>Configuración</span>
+
+                </button>
+
+            </nav>
+            <!-- Cierra el menú de navegación. -->
+
+
+            <!-- PARTE INFERIOR DEL MENÚ LATERAL -->
+
+            <div class="sidebar-bottom">
+            <!-- Agrupa los elementos que aparecen en la parte inferior
+                 del menú lateral. -->
+
+
+                <!-- BOTÓN PARA CERRAR SESIÓN -->
+
+                <button type="button" class="menu-item logout-button">
+                    <!-- Botón visual que representa la opción de cerrar sesión.
+                         logout-button permite diferenciarlo de las demás opciones. -->
+
+                    <!-- Icono de salida. -->
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+
+                <!-- FRASE INSTITUCIONAL DE ARVA -->
+
+                <div class="sidebar-footer">
+                    <!-- Contenedor que muestra el mensaje institucional de la aplicación. -->
+
+                    <!-- Icono de una planta que representa el sector agrícola. -->
+                    <i class="fa-solid fa-seedling"></i>
+
+                    <!-- La etiqueta p representa un párrafo de texto.
+                         br permite hacer un salto de línea. -->
+                    <p>Organiza hoy,<br>crece mañana.</p>
+
+                </div>
+
+            </div>
+            <!-- Cierra la parte inferior del menú lateral. -->
+
+        </aside>
+        <!-- Cierra el menú lateral completo. -->
+
+
+
+        <!-- ==================================================
+             CONTENIDO PRINCIPAL DEL DASHBOARD
+             Aquí se presentan los indicadores y la información contable.
+        =================================================== -->
+
+        <main class="main-content">
+        <!-- La etiqueta main identifica el contenido principal de la página.
+             Dentro de ella se encuentran el encabezado, las tarjetas,
+             los paneles de información y el pie de página. -->
+
+
+            <!-- ==================================================
+                 BARRA SUPERIOR
+                 Incluye el buscador y la información del usuario.
+            =================================================== -->
+
+            <header class="topbar">
+            <!-- La etiqueta header representa un encabezado.
+                 En este caso contiene el buscador y el perfil del usuario. -->
+
+
+                <!-- BUSCADOR -->
+
+                <div class="search-box">
+                    <!-- Agrupa el icono y el campo de búsqueda. -->
+
+                    <!-- Icono de lupa de Font Awesome. -->
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <!-- input permite que el usuario escriba información.
+                         type="search" indica que es un campo de búsqueda.
+                         placeholder muestra un texto de ayuda mientras
+                         el campo se encuentra vacío. -->
+                    <input type="search"
+                        placeholder="Buscar clientes, finanzas, reportes...">
+
+                </div>
+
+
+                <!-- ÁREA DE INFORMACIÓN DEL USUARIO -->
+
+                <div class="user-area">
+                    <!-- Agrupa las notificaciones y el perfil del usuario. -->
+
+
+                    <!-- ICONO DE NOTIFICACIONES -->
+
+                    <div class="top-notification">
+                        <!-- Contenedor del icono de notificaciones. -->
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+
+
+                    <!-- SEPARADOR VISUAL -->
+
+                    <div class="top-divider">
+                        <!-- Elemento utilizado como separador entre
+                             las notificaciones y la información del usuario. -->
+                    </div>
+
+
+                    <!-- PERFIL DEL USUARIO -->
+
+                    <div class="user-profile">
+                        <!-- Agrupa la imagen representativa, el nombre,
+                             el cargo y la flecha del perfil. -->
+
+
+                        <!-- IMAGEN REPRESENTATIVA DEL PERFIL -->
+
+                        <div class="avatar">
+                            <!-- Contenedor circular que representa al usuario. -->
+
+                            <!-- Icono de usuario de Font Awesome. -->
+                            <i class="fa-solid fa-user"></i>
+
+                        </div>
+
+
+                        <!-- INFORMACIÓN DEL USUARIO -->
+
+                        <div class="user-information">
+
+                            <!-- strong resalta un texto importante.
+                                 Aquí se utiliza para mostrar el nombre del usuario. -->
+                            <strong>Sara Trujillo Duque</strong>
+
+                            <!-- small representa un texto secundario de menor importancia.
+                                 Aquí muestra el cargo del usuario. -->
+                            <small>Contador</small>
+
+                        </div>
+
+
+                        <!-- ICONO PARA INDICAR EL DESPLIEGUE DEL PERFIL -->
+
+                        <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+                    </div>
+
+                </div>
+
+            </header>
+            <!-- Cierra la barra superior. -->
+
+
+
+            <!-- ==================================================
+                 ENCABEZADO DEL DASHBOARD
+                 Presenta el título y la descripción de la pantalla.
+            =================================================== -->
+
+            <section class="welcome-section">
+            <!-- section agrupa contenidos relacionados.
+                 Esta sección presenta la bienvenida y el nombre del dashboard. -->
+
+
+                <div class="welcome-title">
+                    <!-- Agrupa el icono, el título y la descripción. -->
+
+
+                    <!-- ICONO DEL DASHBOARD -->
+
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+
+
+                    <!-- TÍTULO Y DESCRIPCIÓN -->
+
+                    <div>
+
+                        <!-- h1 representa el título principal de la página.
+                             Es el encabezado de mayor importancia. -->
+                        <h1>Dashboard contable</h1>
+
+                        <!-- p muestra una descripción relacionada con el título. -->
+                        <p>Resumen general de tu actividad financiera</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FECHA O IDENTIFICACIÓN DEL RESUMEN -->
+
+                <div class="date-box">
+                    <!-- Contenedor que presenta un icono y un texto informativo. -->
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span>Resumen general</span>
+
+                </div>
+
+            </section>
+            <!-- Cierra el encabezado del dashboard. -->
+
+
+
+            <!-- ==================================================
+                 TARJETAS DE ACCESO RÁPIDO
+                 Muestran notificaciones, configuración y auditoría.
+            =================================================== -->
+
+            <section class="quick-access">
+            <!-- Agrupa las tarjetas que permiten identificar
+                 algunas funciones importantes de la aplicación. -->
+
+
+                <!-- TARJETA DE NOTIFICACIONES -->
+
+                <div class="quick-card">
+                    <!-- Cada quick-card representa una tarjeta informativa. -->
+
+                    <div class="quick-icon green">
+                        <!-- Contenedor del icono.
+                             green permite aplicar un estilo de color verde. -->
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+
+                    <div class="quick-information">
+                        <!-- Contiene el título, la descripción y el estado. -->
+
+                        <!-- h3 representa un subtítulo de tercer nivel. -->
+                        <h3>Notificaciones</h3>
+
+                        <p>No tienes avisos pendientes</p>
+
+                        <!-- Muestra el estado actual de las notificaciones. -->
+                        <span class="online-status">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Todo al día
+                        </span>
+
+                    </div>
+
+                    <!-- Flecha que indica visualmente que se puede acceder
+                         a una opción o consultar más información. -->
+                    <i class="fa-solid fa-arrow-right quick-arrow"></i>
+
+                </div>
+
+
+                <!-- TARJETA DE CONFIGURACIÓN DE ALERTAS -->
+
+                <div class="quick-card">
+
+                    <div class="quick-icon green">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+
+                    <div class="quick-information">
+
+                        <h3>Configurar alertas</h3>
+
+                        <p>Preferencias del sistema</p>
+
+                        <!-- Texto complementario de la tarjeta. -->
+                        <span class="card-description">Control y organización</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right quick-arrow"></i>
+
+                </div>
+
+
+                <!-- TARJETA DE AUDITORÍA -->
+
+                <div class="quick-card audit-card">
+                    <!-- audit-card permite aplicar estilos especiales
+                         a esta tarjeta de auditoría. -->
+
+                    <div class="quick-icon white">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div class="quick-information">
+
+                        <h3>Auditoría</h3>
+
+                        <p>Revisa el registro de acciones</p>
+
+                        <span class="audit-description">Control de actividades</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right quick-arrow"></i>
+
+                </div>
+
+            </section>
+            <!-- Cierra las tarjetas de acceso rápido. -->
+
+
+
+            <!-- ==================================================
+                 RESUMEN DE INDICADORES FINANCIEROS
+                 Presenta los ingresos, gastos, utilidad y facturas.
+            =================================================== -->
+
+            <section class="stats-grid">
+            <!-- Contenedor que agrupa las tarjetas con los indicadores
+                 financieros más importantes del sistema. -->
+
+
+                <!-- TARJETA DE INGRESOS -->
+
+                <article class="stat-card">
+                    <!-- article representa un contenido independiente.
+                         En este caso cada artículo funciona como una tarjeta
+                         de información financiera. -->
+
+                    <div class="stat-header">
+                        <!-- Encabezado de la tarjeta. -->
+
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+
+                        <!-- Muestra una variación positiva de los ingresos. -->
+                        <span class="trend positive">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            12%
+                        </span>
+
+                    </div>
+
+                    <!-- Nombre del indicador financiero. -->
+                    <p class="stat-label">Ingresos</p>
+
+                    <!-- Valor principal del indicador. -->
+                    <h2>$12.580.000</h2>
+
+                    <!-- Texto que explica el dato presentado. -->
+                    <small>Ingresos registrados</small>
+
+                </article>
+
+
+                <!-- TARJETA DE GASTOS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <div class="stat-icon pink">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+
+                        <!-- Indica una variación negativa en el indicador. -->
+                        <span class="trend negative">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            8%
+                        </span>
+
+                    </div>
+
+                    <p class="stat-label">Gastos</p>
+
+                    <h2>$7.230.000</h2>
+
+                    <small>Gastos registrados</small>
+
+                </article>
+
+
+                <!-- TARJETA DE UTILIDAD -->
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <!-- Porcentaje de crecimiento de la utilidad. -->
+                        <span class="trend positive">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            15%
+                        </span>
+
+                    </div>
+
+                    <p class="stat-label">Utilidad</p>
+
+                    <h2>$5.350.000</h2>
+
+                    <small>Balance de ingresos y gastos</small>
+
+                </article>
+
+
+                <!-- TARJETA DE FACTURAS REGISTRADAS -->
+
+                <article class="stat-card">
+
+                    <div class="stat-header">
+
+                        <div class="stat-icon yellow">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+
+                        <!-- Indicador de control de documentos. -->
+                        <span class="trend neutral">
+                            <i class="fa-solid fa-file-circle-check"></i>
+                            Control
+                        </span>
+
+                    </div>
+
+                    <p class="stat-label">Facturas registradas</p>
+
+                    <h2>16</h2>
+
+                    <small>Documentos contabilizados</small>
+
+                </article>
+
+            </section>
+            <!-- Cierra el resumen de indicadores financieros. -->
+
+
+
+            <!-- ==================================================
+                 SECCIÓN DE GRÁFICA Y ACTIVIDAD RECIENTE
+                 Organiza dos paneles con información del sistema.
+            =================================================== -->
+
+            <section class="dashboard-grid">
+            <!-- Agrupa la gráfica financiera y el registro de actividad reciente. -->
+
+
+                <!-- PANEL DE GRÁFICA FINANCIERA -->
+
+                <article class="panel chart-panel">
+                    <!-- panel identifica una tarjeta o panel de información.
+                         chart-panel permite aplicar estilos específicos a la gráfica. -->
+
+                    <div class="panel-heading">
+                        <!-- Encabezado del panel. -->
+
+                        <div class="heading-title">
+                            <i class="fa-solid fa-chart-column"></i>
+
+                            <h3>Ingresos vs Gastos</h3>
+                        </div>
+
+                        <!-- Indica el periodo de tiempo que representa la gráfica. -->
+                        <span class="period">Últimos seis meses</span>
+
+                    </div>
+
+
+                    <!-- ÁREA DE LA GRÁFICA -->
+
+                    <div class="chart-area">
+                        <!-- Contenedor general de la gráfica de barras. -->
+
+                        <!-- EJE VERTICAL DE LA GRÁFICA -->
+
+                        <div class="chart-y-axis">
+                            <!-- Muestra los valores de referencia del eje vertical. -->
+                            <span>12M</span>
+                            <span>10M</span>
+                            <span>8M</span>
+                            <span>6M</span>
+                            <span>4M</span>
+                            <span>2M</span>
+                            <span>0</span>
+                        </div>
+
+
+                        <!-- CONTENIDO DE LA GRÁFICA -->
+
+                        <div class="chart-content">
+                            <!-- Agrupa las columnas que representan cada mes. -->
+
+
+                            <!-- DATOS DEL MES DE ENERO -->
+
+                            <div class="bar-group">
+                                <!-- Agrupa las barras correspondientes a enero. -->
+
+                                <div class="bars">
+                                    <!-- Contenedor de las dos barras del mes. -->
+
+                                    <!-- Barra que representa los ingresos.
+                                         El estilo height establece su altura en 65%. -->
+                                    <div class="bar income" style="height:65%"></div>
+
+                                    <!-- Barra que representa los gastos.
+                                         El estilo height establece su altura en 52%. -->
+                                    <div class="bar expense" style="height:52%"></div>
+
+                                </div>
+
+                                <!-- Nombre del mes que aparece debajo de las barras. -->
+                                <span>Ene</span>
+
+                            </div>
+
+
+                            <!-- DATOS DEL MES DE FEBRERO -->
+
+                            <div class="bar-group">
+
+                                <div class="bars">
+
+                                    <div class="bar income" style="height:75%"></div>
+
+                                    <div class="bar expense" style="height:60%"></div>
+
+                                </div>
+
+                                <span>Feb</span>
+
+                            </div>
+
+
+                            <!-- DATOS DEL MES DE MARZO -->
+
+                            <div class="bar-group">
+
+                                <div class="bars">
+
+                                    <div class="bar income" style="height:70%"></div>
+
+                                    <div class="bar expense" style="height:58%"></div>
+
+                                </div>
+
+                                <span>Mar</span>
+
+                            </div>
+
+
+                            <!-- DATOS DEL MES DE ABRIL -->
+
+                            <div class="bar-group">
+
+                                <div class="bars">
+
+                                    <div class="bar income" style="height:80%"></div>
+
+                                    <div class="bar expense" style="height:55%"></div>
+
+                                </div>
+
+                                <span>Abr</span>
+
+                            </div>
+
+
+                            <!-- DATOS DEL MES DE MAYO -->
+
+                            <div class="bar-group">
+
+                                <div class="bars">
+
+                                    <div class="bar income" style="height:88%"></div>
+
+                                    <div class="bar expense" style="height:70%"></div>
+
+                                </div>
+
+                                <span>May</span>
+
+                            </div>
+
+
+                            <!-- DATOS DEL MES DE JUNIO -->
+
+                            <div class="bar-group">
+
+                                <div class="bars">
+
+                                    <div class="bar income" style="height:95%"></div>
+
+                                    <div class="bar expense" style="height:76%"></div>
+
+                                </div>
+
+                                <span>Jun</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LEYENDA DE LA GRÁFICA -->
+
+                    <div class="chart-legend">
+                        <!-- Explica qué representa cada color de las barras. -->
+
+                        <span>
+                            <!-- Clase que identifica el color de ingresos. -->
+                            <i class="legend-income"></i>
+                            Ingresos
+                        </span>
+
+                        <span>
+                            <!-- Clase que identifica el color de gastos. -->
+                            <i class="legend-expense"></i>
+                            Gastos
+                        </span>
+
+                    </div>
+
+                </article>
+                <!-- Cierra el panel de la gráfica financiera. -->
+
+
+
+                <!-- PANEL DE ACTIVIDAD RECIENTE -->
+
+                <article class="panel activity-panel">
+                    <!-- Muestra los últimos movimientos o actividades registradas. -->
+
+                    <div class="panel-heading">
+
+                        <div class="heading-title">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+
+                            <h3>Actividad reciente</h3>
+                        </div>
+
+                        <!-- Identifica el tipo de registro que se está mostrando. -->
+                        <span class="view-label">Registro general</span>
+
+                    </div>
+
+
+                    <!-- ACTIVIDAD DE FACTURA -->
+
+                    <div class="activity-item">
+                        <!-- Cada activity-item representa una actividad registrada. -->
+
+                        <div class="activity-icon green">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+
+                        <div class="activity-information">
+                            <!-- strong resalta el nombre de la actividad. -->
+                            <strong>Factura registrada</strong>
+
+                            <!-- small presenta información adicional de la actividad. -->
+                            <small>Cliente: Distribuidora del Tolima</small>
+                        </div>
+
+                        <!-- Indica cuándo se realizó la actividad. -->
+                        <span class="activity-time">Hoy</span>
+
+                    </div>
+
+
+                    <!-- ACTIVIDAD DE PAGO -->
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon green">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+
+                        <div class="activity-information">
+
+                            <strong>Pago recibido</strong>
+
+                            <small>Cliente: María López</small>
+
+                        </div>
+
+                        <span class="activity-time">Hoy</span>
+
+                    </div>
+
+
+                    <!-- ACTIVIDAD DE AUDITORÍA -->
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon yellow">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <div class="activity-information">
+
+                            <strong>Auditoría del sistema</strong>
+
+                            <small>Revisión del registro de acciones</small>
+
+                        </div>
+
+                        <span class="activity-time">Ayer</span>
+
+                    </div>
+
+                </article>
+                <!-- Cierra el panel de actividad reciente. -->
+
+            </section>
+            <!-- Cierra la sección de gráfica y actividad reciente. -->
+
+
+
+            <!-- ==================================================
+                 PARTE INFERIOR DEL DASHBOARD
+                 Incluye clientes recientes, impuestos y una tarjeta informativa.
+            =================================================== -->
+
+            <section class="bottom-grid">
+            <!-- Agrupa los paneles que aparecen en la parte inferior del dashboard. -->
+
+
+                <!-- PANEL DE CLIENTES RECIENTES -->
+
+                <article class="panel clients-panel">
+
+                    <div class="panel-heading">
+
+                        <div class="heading-title">
+                            <i class="fa-solid fa-users"></i>
+
+                            <h3>Clientes recientes</h3>
+                        </div>
+
+                        <span class="view-label">Listado general</span>
+
+                    </div>
+
+
+                    <!-- TABLA DE INFORMACIÓN DE CLIENTES -->
+
+                    <div class="table-container">
+                        <!-- Este contenedor permite organizar la tabla
+                             y controlar su presentación mediante CSS. -->
+
+                        <table>
+                            <!-- table crea una tabla para organizar datos en filas y columnas. -->
+
+                            <thead>
+                                <!-- thead contiene los encabezados de la tabla. -->
+
+                                <tr>
+                                    <!-- tr representa una fila de la tabla. -->
+
+                                    <!-- th representa una celda de encabezado. -->
+                                    <th>Nombre</th>
+                                    <th>Documento</th>
+                                    <th>Última factura</th>
+                                    <th>Estado</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+                                <!-- tbody contiene las filas con los datos de los clientes. -->
+
+                                <tr>
+                                    <!-- Primera fila de información. -->
+
+                                    <!-- td representa una celda que contiene un dato. -->
+                                    <td>Distribuidora del Tolima</td>
+                                    <td>900.123.456</td>
+                                    <td>15/11/2026</td>
+
+                                    <!-- span permite destacar el estado del cliente. -->
+                                    <td><span class="status success">Al día</span></td>
+
+                                </tr>
+
+
+                                <tr>
+                                    <!-- Segunda fila de información. -->
+
+                                    <td>María López</td>
+                                    <td>1.010.123.456</td>
+                                    <td>12/11/2026</td>
+                                    <td><span class="status success">Al día</span></td>
+
+                                </tr>
+
+
+                                <tr>
+                                    <!-- Tercera fila de información. -->
+
+                                    <td>Comercial San José</td>
+                                    <td>900.987.654</td>
+                                    <td>08/11/2026</td>
+
+                                    <!-- La clase pending identifica un estado pendiente. -->
+                                    <td><span class="status pending">Pendiente</span></td>
+
+                                </tr>
+
+
+                                <tr>
+                                    <!-- Cuarta fila de información. -->
+
+                                    <td>Ferretería Ruiz</td>
+                                    <td>900.456.789</td>
+                                    <td>05/11/2026</td>
+                                    <td><span class="status success">Al día</span></td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                        <!-- Cierra la tabla de clientes. -->
+
+                    </div>
+
+                </article>
+                <!-- Cierra el panel de clientes recientes. -->
+
+
+
+                <!-- PANEL DE RESUMEN DE IMPUESTOS -->
+
+                <article class="panel tax-panel">
+                    <!-- Presenta los valores de los diferentes impuestos. -->
+
+                    <div class="heading-title">
+
+                        <i class="fa-solid fa-calculator"></i>
+
+                        <h3>Resumen de impuestos</h3>
+
+                    </div>
+
+
+                    <!-- FILA DE INFORMACIÓN DEL IVA -->
+
+                    <div class="tax-row">
+                        <!-- Cada tax-row organiza el nombre del impuesto
+                             y su respectivo valor. -->
+
+                        <span>IVA (19%)</span>
+
+                        <!-- strong resalta el valor del impuesto. -->
+                        <strong>$1.995.000</strong>
+
+                    </div>
+
+
+                    <!-- FILA DE RETENCIÓN EN LA FUENTE -->
+
+                    <div class="tax-row">
+
+                        <span>Retención en la fuente</span>
+
+                        <strong>$842.000</strong>
+
+                    </div>
+
+
+                    <!-- FILA DE ICA -->
+
+                    <div class="tax-row">
+
+                        <span>ICA</span>
+
+                        <strong>$320.000</strong>
+
+                    </div>
+
+
+                    <!-- TOTAL DE IMPUESTOS -->
+
+                    <div class="tax-total">
+                        <!-- Muestra el resultado de la suma de los impuestos. -->
+
+                        <span>Total impuestos</span>
+
+                        <strong>$3.157.000</strong>
+
+                    </div>
+
+
+                    <!-- NOTA INFORMATIVA -->
+
+                    <small class="tax-note">
+                        <!-- small muestra un texto secundario de menor tamaño. -->
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        Resumen contable de ejemplo
+
+                    </small>
+
+                </article>
+                <!-- Cierra el panel de impuestos. -->
+
+
+
+                <!-- TARJETA INFORMATIVA DE ARVA -->
+
+                <article class="promo-card">
+                    <!-- Contiene un mensaje institucional relacionado
+                         con la organización de la información financiera. -->
+
+                    <div class="promo-icon">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+
+                    <!-- Título principal de la tarjeta informativa. -->
+                    <h3>¡Simplifica tu contabilidad!</h3>
+
+                    <!-- Mensaje que explica el propósito de la tarjeta. -->
+                    <p>
+                        Organiza tu información financiera
+                        y mantén todo en orden.
+                    </p>
+
+                    <!-- Elementos decorativos que complementan el diseño. -->
+                    <div class="promo-decoration">
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                    </div>
+
+                </article>
+                <!-- Cierra la tarjeta informativa. -->
+
+            </section>
+            <!-- Cierra la parte inferior del dashboard. -->
+
+
+
+            <!-- ==================================================
+                 PIE DE PÁGINA
+                 Identifica el nombre y el mensaje de ARVA.
+            =================================================== -->
+
+            <footer class="main-footer">
+            <!-- footer representa el pie de página.
+                 Aquí se muestra el nombre del sistema y su frase institucional. -->
+
+                <p>
+                    <!-- Icono que representa el sector agrícola. -->
+                    <i class="fa-solid fa-seedling"></i>
+
+                    <!-- Nombre de la aplicación y su descripción. -->
+                    ARVA | Sistema de Gestión Agrícola
+
+                </p>
+
+                <!-- Mensaje institucional que identifica a ARVA. -->
+                <span>Organiza hoy, crece mañana.</span>
+
+            </footer>
+            <!-- Cierra el pie de página. -->
+
+
+        </main>
+        <!-- Cierra el contenido principal de la aplicación. -->
+
+
+    </div>
+    <!-- Cierra el contenedor general de ARVA. -->
+
+
+<script>
+document.querySelectorAll('.logout-button').forEach(button => {
+    button.addEventListener('click', () => {
+        sessionStorage.removeItem('arva');
+        window.location.href = '../Aporte_Laura/index.html';
+    });
+});
+</script>
+</body>
+<!-- Cierra el contenido visible de la página. -->
+
+</html>
